@@ -225,6 +225,7 @@
       ? '<span class="ok">&#10004; ' + esc(label) + '</span> <button class="linkish" data-undo="' + esc(k) + '">undo</button>'
       : '<button class="linkish" data-mark="' + esc(k) + '">mark applied</button>';
     actions += ' <button class="btn ghost small" data-cl="' + esc(k) + '">Cover letter</button>';
+    if (j.desc) actions += ' <button class="btn ghost small" data-tcv="' + esc(k) + '" title="Emails you a CV arranged for this job">Tailored CV</button>';
     if (j.manual) actions += ' <button class="linkish" data-del="' + esc(j.id) + '">delete</button>';
     return '<article class="card' + (label ? " applied" : "") + '">' + (isNew ? '<span class="new">NEW</span>' : "") +
       "<h3>" + esc(j.title) + '</h3><div class="company">' + esc(j.company) + "</div>" +
@@ -458,6 +459,34 @@
     window.scrollTo(0, 0);
   }
 
+  // ---------- tailored CV (runs in the private cv-tailor repo, result arrives by email) ----------
+  var CV_REPO = "samiul501/cv-tailor";
+  function cvToken() { return localStorage.getItem("cvToken") || ""; }
+  function requestCv(company, title, desc, url, btn) {
+    if (!cvToken()) {
+      document.querySelector('.tab[data-tab="letter"]').click();
+      $("#cvSetup").open = true; $("#cvSetup").scrollIntoView();
+      $("#cvMsg").innerHTML = '<span class="bad">Tailored CV-র জন্য আগে নিচে token দিয়ে একবার connect করুন।</span>';
+      return;
+    }
+    if (!desc || desc.length < 40) { $("#cvMsg").innerHTML = '<span class="bad">Job description লাগবে।</span>'; return; }
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    fetch("https://api.github.com/repos/" + CV_REPO + "/actions/workflows/tailor.yml/dispatches", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + cvToken(), Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+      body: JSON.stringify({ ref: "main", inputs: { company: company || "Company", title: title || "SQA Engineer", desc: desc.slice(0, 6000), url: url || "" } })
+    }).then(function (r) {
+      if (r.status !== 204) throw new Error(r.status === 401 || r.status === 403 || r.status === 404 ? "token not accepted (" + r.status + ")" : "GitHub error " + r.status);
+      if (btn) btn.textContent = "Requested ✓";
+      $("#cvMsg").innerHTML = '<span class="ok">✔ চাওয়া হয়েছে। ৩–৪ মিনিটের মধ্যে CV-র PDF, cover letter আর পরামর্শ Gmail-এ আসবে।</span>';
+    }).catch(function (e) {
+      if (btn) { btn.textContent = old; btn.disabled = false; }
+      $("#cvMsg").innerHTML = '<span class="bad">হয়নি: ' + esc(e.message) + "</span>";
+      alert("Tailored CV request failed: " + e.message);
+    });
+  }
+
   // ---------- sources ----------
   function renderSources() {
     $("#srcRows").innerHTML = (DATA.status || []).map(function (s) {
@@ -488,6 +517,10 @@
       setTimeout(function () { add(id, metaFor(id)); }, 50);
     }
     if ((id = t.dataset.cl)) { openLetter(id); return; }
+    if ((id = t.dataset.tcv) && JOBS[id]) { var jj = JOBS[id]; requestCv(jj.company, jj.title, jj.desc, jj.url, t); return; }
+    if (t.id === "cvSend") { requestCv($("#clCompany").value, $("#clTitle").value, $("#clDesc").value, "", t); return; }
+    if (t.id === "cvSave") { var v = $("#cvTok").value.trim(); if (v) { localStorage.setItem("cvToken", v); $("#cvTok").value = ""; renderCvSetup(); } return; }
+    if (t.id === "cvForget") { localStorage.removeItem("cvToken"); renderCvSetup(); return; }
     if (t.id === "clCopy") {
       var out = $("#clOut");
       (navigator.clipboard ? navigator.clipboard.writeText(out.value) : Promise.reject()).catch(function () { out.select(); document.execCommand("copy"); });
@@ -566,6 +599,9 @@
   });
 
   migrate();
-  renderSources(); renderAll(); renderLetter();
+  function renderCvSetup() {
+    $("#cvConnected").hidden = !cvToken(); $("#cvNotConnected").hidden = !!cvToken();
+  }
+  renderSources(); renderAll(); renderLetter(); renderCvSetup();
   connect();
 })();

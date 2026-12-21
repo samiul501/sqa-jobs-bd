@@ -9,6 +9,7 @@ import os
 import smtplib
 import urllib.request
 from email.mime.text import MIMEText
+from email.utils import make_msgid
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -43,14 +44,28 @@ def send_email():
     try:
         msg = MIMEText(body.replace("**", "").replace(f"@{OWNER} ", ""), "plain", "utf-8")
         msg["Subject"], msg["From"], msg["To"] = "[SQA Jobs] " + title, user, os.environ.get("MAIL_TO") or user
+        msg["Message-ID"] = make_msgid(domain="sqa-jobs-bd.local")
         with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
             s.login(user, pw)
             s.send_message(msg)
         print("email sent to", msg["To"])
+        remember_thread(msg["Message-ID"], msg["Subject"])
         return True
     except Exception as e:
         print("email failed:", e)
         return False
+
+
+def remember_thread(msg_id, subject):
+    """Save the alert's Message-ID on each new job, so the private cv-tailor repo can reply in the same Gmail thread."""
+    ids = {j["id"] for j in jobs}
+    p = ROOT / "site" / "data" / "jobs.json"
+    data = json.loads(p.read_text(encoding="utf-8"))
+    for j in data["jobs"]:
+        if j["id"] in ids:
+            j["alert_id"], j["alert_subject"] = msg_id, subject
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    (ROOT / "site" / "data" / "jobs.js").write_text("window.JOBS_DATA = " + json.dumps(data, ensure_ascii=False) + ";\n", encoding="utf-8")
 
 
 def open_issue():
