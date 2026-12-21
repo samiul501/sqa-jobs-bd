@@ -18,6 +18,7 @@
       <button class="tab active" data-tab="jobs">Jobs <span id="cJobs" class="pill"></span></button>
       <button class="tab" data-tab="hr">HR emails <span id="cHr" class="pill"></span></button>
       <button class="tab" data-tab="portals">Portals <span id="cPortals" class="pill"></span></button>
+      <button class="tab" data-tab="tracker">Tracker <span id="cTrack" class="pill"></span><span id="cDue" class="pill due" hidden></span></button>
       <button class="tab" data-tab="add">+ Add job</button>
       <button class="tab" data-tab="sources">Sources</button>
     </nav>
@@ -43,6 +44,46 @@
   <section id="portals" class="panel">
     <p class="muted">Employers that hire QA but take applications only on their own portal or bdjobs. Open their page every week or two; create a profile once so you can apply fast.</p>
     <table class="tbl"><thead><tr><th>Employer</th><th>Type</th><th>Recent QA hiring</th><th></th></tr></thead><tbody id="portalRows"></tbody></table>
+  </section>
+
+  <section id="tracker" class="panel">
+    <p class="muted" id="syncState"></p>
+    <div id="dueBox" class="due-box" hidden>
+      <h3>Follow-up due</h3>
+      <p class="muted">Applied by email at least 7 days ago and still no reply. <b>Follow-up email</b> opens a ready message in Gmail; attach nothing, just send. Replying inside the original email thread is even better: use <i>find original in Gmail</i>.</p>
+      <ul id="dueRows"></ul>
+    </div>
+    <div class="filters">
+      <div id="stageSummary" class="stages"></div>
+      <label>Show <select id="stageFilter"><option value="">All stages</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label>
+    </div>
+    <table class="tbl track"><thead><tr><th>Company / role</th><th>Stage</th><th>Applied on</th><th>Notes</th><th></th></tr></thead><tbody id="trackRows"></tbody></table>
+    <p id="trackEmpty" class="muted" hidden>No applications in this stage.</p>
+
+    <h3 class="h3">Add an application from anywhere else</h3>
+    <form id="appForm" class="form">
+      <label>Company *<input name="company" required></label>
+      <label>Role<input name="role" placeholder="Junior SQA Engineer"></label>
+      <label>HR email<input name="email" type="email" placeholder="needed for the follow-up reminder"></label>
+      <label>Post link<input name="url" type="url" placeholder="https://…"></label>
+      <label>Stage<select name="stage"><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></label>
+      <label>Applied on<input name="date" type="date"></label>
+      <label>Note<input name="note" placeholder="e.g. applied through LinkedIn"></label>
+      <button type="submit" class="btn">Add application</button>
+    </form>
+
+    <details class="gh" open>
+      <summary>Sync across browsers and phone</summary>
+      <div id="ghSetup">
+        <p class="muted">The tracker is saved in a <b>secret GitHub gist</b> (not in the public repo). Do this once on each browser or phone:</p>
+        <ol class="muted">
+          <li>Open <a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new?scopes=gist&amp;description=sqa-jobs-bd%20tracker">this link</a> (signed in as samiul501). The <b>gist</b> box is already ticked; set <b>Expiration</b> to 1 year or "No expiration", then click <b>Generate token</b>.</li>
+          <li>Copy the token (starts with <code>ghp_</code>) and paste it below. Never paste it anywhere else.</li>
+        </ol>
+        <form id="ghForm" class="inline"><input id="ghToken" type="password" placeholder="ghp_…" autocomplete="off"><button class="btn small">Connect</button></form>
+      </div>
+      <div id="ghConnected" hidden><p class="muted">Connected on this browser. <button class="linkish" id="ghDisconnect" type="button">Disconnect this browser</button></p></div>
+    </details>
   </section>
 
   <section id="add" class="panel">

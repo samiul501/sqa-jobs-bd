@@ -41,3 +41,21 @@ main{padding-top:20px;padding-bottom:30px}
 .form .btn{align-self:end;justify-self:start}
 footer{padding-bottom:24px;font-size:12px}
 @media(max-width:600px){.grid{grid-template-columns:1fr}.head{padding-top:10px;padding-bottom:10px}}
+
+.pill.due{background:#d93025;color:#fff}
+.due-box{background:#fff4e5;border:1px solid #f5c98b;border-radius:12px;padding:14px 18px;margin-bottom:16px}
+.due-box h3{margin:0 0 4px;font-size:16px;color:#8a4b00}
+.due-box ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px}
+.due-tag{display:inline-block;margin-top:6px;background:#d93025;color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+.stages{display:flex;gap:6px;flex-wrap:wrap}
+.stage{font-size:12px;padding:4px 10px;border-radius:12px;background:#eef2f8;color:#334155;font-weight:600}
+.st-assessment{background:#fff2cc;color:#7f6000}.st-interview{background:#dbeafe;color:#1e40af}.st-offer{background:#e2f0d9;color:#375623}.st-rejected{background:#fbe3e4;color:#9C0006}
+.track select,.track input[type=date]{padding:6px 8px;border:1px solid #cfd8e6;border-radius:6px;font-size:13px}
+.notes{list-style:none;margin:0 0 6px;padding:0;font-size:13px;max-height:110px;overflow:auto}
+.notes li{padding:2px 0}.notes small{color:#64748b;margin-right:4px}
+.noteForm,.inline{display:flex;gap:6px}.noteForm input,.inline input{flex:1;min-width:120px;padding:6px 8px;border:1px solid #cfd8e6;border-radius:6px;font-size:13px}
+.small{font-size:12px}
+.h3{margin:26px 0 10px;font-size:16px}
+.gh{margin-top:22px;background:#fff;border:1px solid #dde4ef;border-radius:12px;padding:12px 18px;max-width:900px}
+.gh summary{cursor:pointer;font-weight:600}
+@media(max-width:700px){.track thead{display:none}.track tr,.track td{display:block}.track td{border-top:0}.track tr{border-top:1px solid #e5eaf2}}
