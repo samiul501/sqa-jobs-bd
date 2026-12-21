@@ -59,3 +59,10 @@ footer{padding-bottom:24px;font-size:12px}
 .gh{margin-top:22px;background:#fff;border:1px solid #dde4ef;border-radius:12px;padding:12px 18px;max-width:900px}
 .gh summary{cursor:pointer;font-weight:600}
 @media(max-width:700px){.track thead{display:none}.track tr,.track td{display:block}.track td{border-top:0}.track tr{border-top:1px solid #e5eaf2}}
+
+.form.cl{max-width:900px}
+.form .wide{grid-column:1/-1}
+.form textarea{padding:9px 10px;border:1px solid #cfd8e6;border-radius:7px;font-size:14px;font-family:inherit;font-weight:400;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;cursor:pointer}
+.chip.have{background:#e2f0d9;color:#375623}.chip.gap{background:#fff2cc;color:#7f6000}

@@ -134,6 +134,13 @@ def classify(title, lo):
     return "fit" if lo <= 2 else "senior"
 
 
+def desc_from(text, title):
+    """The job description part of a page: text from the job title onward, capped."""
+    t = text or ""
+    i = t.lower().find((title or "").lower()[:40]) if title else -1
+    return t[i if i >= 0 else 0:][:3000]
+
+
 def job(source, company, title, url, *, email=None, location="", published=None, deadline=None, text=""):
     title = re.sub(r"^\s*careers?\s*[-:|–]\s*", "", title, flags=re.I)
     lo, hi = experience(text + " " + title)
@@ -142,6 +149,7 @@ def job(source, company, title, url, *, email=None, location="", published=None,
         "source": source, "company": company, "title": title.strip()[:140], "url": url,
         "email": email, "location": location, "published": published, "deadline": deadline,
         "exp_min": lo, "exp_max": hi, "level": classify(title, lo),
+        "desc": desc_from(text, title) if text else None,
     }
 
 
@@ -232,6 +240,7 @@ def from_career_page(name, url, hr_email, known_urls):
             em = emails_in(d)
             if em:
                 j["email"] = next((e for e in em if re.match(r"(hr|career|job|recruit|talent|cv)", e)), em[0])
+            j["desc"] = desc_from(t, j["title"])
             lo, hi = experience(t)
             j["exp_min"], j["exp_max"], j["level"] = lo, hi, classify(j["title"], lo)
             m = DEADLINE_RE.search(t)
@@ -262,7 +271,7 @@ def main():
     old = {}
     if OUT_JSON.exists():
         old = {j["id"]: j for j in json.loads(OUT_JSON.read_text(encoding="utf-8")).get("jobs", [])}
-    known_urls = {j["url"] for j in old.values()}
+    known_urls = {j["url"] for j in old.values() if j.get("desc")}   # re-read pages once to collect descriptions
     found = []
     found += run_source("QA Brains", from_qabrains)
     for name, slug in LEVER:
@@ -276,7 +285,7 @@ def main():
     merged = {}
     for j in found:
         prev = old.get(j["id"], {})
-        for k in ("email", "deadline", "exp_min", "exp_max", "level"):   # keep detail found earlier
+        for k in ("email", "deadline", "exp_min", "exp_max", "level", "desc"):   # keep detail found earlier
             if j.get(k) in (None, "unknown") and prev.get(k) not in (None, "unknown"):
                 j[k] = prev[k]
         j["first_seen"] = prev.get("first_seen", now)

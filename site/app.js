@@ -216,6 +216,7 @@
     actions += label
       ? '<span class="ok">&#10004; ' + esc(label) + '</span> <button class="linkish" data-undo="' + esc(k) + '">undo</button>'
       : '<button class="linkish" data-mark="' + esc(k) + '">mark applied</button>';
+    actions += ' <button class="btn ghost small" data-cl="' + esc(k) + '">Cover letter</button>';
     if (j.manual) actions += ' <button class="linkish" data-del="' + esc(j.id) + '">delete</button>';
     return '<article class="card' + (label ? " applied" : "") + '">' + (isNew ? '<span class="new">NEW</span>' : "") +
       "<h3>" + esc(j.title) + '</h3><div class="company">' + esc(j.company) + "</div>" +
@@ -316,6 +317,79 @@
     }).join("");
   }
 
+  // ---------- cover letter ----------
+  // Every line below is backed by the CV. "have" = evidence to show; "gap" = honest line for skills not on the CV.
+  var SKILLS = [
+    { id: "playwright", label: "Playwright", re: /playwright/i, have: "Playwright: I automate our POS web back office with Playwright, and I built an AI-QA Automation Framework in JavaScript with Playwright and the Page Object Model." },
+    { id: "selenium", label: "Selenium", re: /selenium|webdriver/i, have: "Selenium: I used Selenium for UI testing in my EchoGPT QA project and in my SQA training at Ostad and People N Tech." },
+    { id: "api", label: "API testing", re: /\bapi\b|\bapis\b|postman|rest(ful)?\b|newman|swagger|openapi/i, have: "API testing: I test REST APIs with Postman and Newman at work, and I built AutonomaPI, an agent that reads an OpenAPI document, then plans and runs API tests." },
+    { id: "perf", label: "Performance", re: /performance|load test|stress test|jmeter|\bk6\b|gatling|locust/i, have: "Performance testing: I use Apache JMeter at work and k6 in my projects." },
+    { id: "sql", label: "SQL / database", re: /\bsql\b|database|mysql|postgres|oracle|query|queries/i, have: "Database testing: I verify every POS and ERP value against SQL Server with SQL queries, so I catch defects the screen alone would hide." },
+    { id: "python", label: "Python", re: /python|pytest/i, have: "Python: my POS Automation Framework is written in Python with Pytest and pywinauto, with Allure reports." },
+    { id: "js", label: "JavaScript / TypeScript", re: /javascript|typescript|\bjs\b|\bts\b|node\.?js/i, have: "JavaScript and TypeScript: my AI-QA Automation Framework is written in JavaScript." },
+    { id: "ci", label: "CI/CD & Git", re: /ci\s*\/\s*cd|\bci\b|continuous integration|pipeline|github actions|jenkins|gitlab|\bgit\b/i, have: "CI/CD: I keep my test code in Git and run my automation suites in GitHub Actions." },
+    { id: "process", label: "Jira / Agile", re: /jira|agile|scrum|sprint|test plan|bug report|defect/i, have: "Process: I write test plans, test cases and bug reports and track defects in Jira, following Agile Scrum." },
+    { id: "manual", label: "Manual testing", re: /manual|test case|regression|functional|uat|smoke|sanity|exploratory/i, have: "Manual testing: I design and run functional, integration, regression and UAT test cases end to end." },
+    { id: "domain", label: "ERP / POS / business apps", re: /\berp\b|\bpos\b|accounting|inventory|finance|fintech|retail|e-?commerce|banking|payment/i, have: "Business domain: I test an ERP (Purchase, Sales, Inventory, Production, Accounts), a retail POS and an e-commerce storefront, including multi-level approval workflows." },
+    { id: "ai", label: "AI tools", re: /\bai\b|artificial intelligence|llm|chatgpt|copilot|claude|machine learning/i, have: "AI-assisted testing: I use Claude Code daily, and in my AI-QA framework AI agents turn a requirement into test cases, tests and a report, with a person reviewing anything risky." },
+    { id: "security", label: "Security", re: /security|owasp|penetration|vulnerab/i, have: "Security testing: my AutonomaPI agent probes APIs for security weaknesses, and I include security cases in my test design." },
+    { id: "mobile", label: "Mobile testing", re: /mobile|android|\bios\b|appium/i, gap: "mobile app testing" },
+    { id: "cypress", label: "Cypress", re: /cypress/i, gap: "Cypress" },
+    { id: "java", label: "Java", re: /\bjava\b(?!script)|testng|junit/i, gap: "Java-based test frameworks" },
+    { id: "csharp", label: "C# / .NET", re: /c#|\.net\b|nunit/i, gap: "C# and .NET test tools" }
+  ];
+  var DEFAULT_SKILLS = ["manual", "domain", "api", "playwright", "process"];
+  var CL = { key: null, off: {} };
+
+  function detectSkills(text) {
+    var found = [];
+    SKILLS.forEach(function (s) { var m = (text || "").search(s.re); if (m >= 0) found.push({ s: s, at: m }); });
+    found.sort(function (a, b) { return a.at - b.at; });
+    return found.map(function (f) { return f.s; });
+  }
+  function letter(title, company, picked) {
+    var have = picked.filter(function (s) { return s.have; });
+    var gaps = picked.filter(function (s) { return s.gap; });
+    var matched = have.length > 0;
+    if (!matched) have = DEFAULT_SKILLS.map(function (id) { return SKILLS.filter(function (s) { return s.id === id; })[0]; });
+    have = have.slice(0, 5);
+    var role = (title || "SQA Engineer").replace(/^career[-\s]*/i, "").trim();
+    var t = "Dear Hiring Team,\n\n" +
+      "I am applying for the " + role + " role" + (company ? " at " + company : "") + ". I am a Junior SQA Engineer at AKIJ iBOS Limited, Dhaka, where since February 2026 I have tested live ERP, POS, e-commerce and job-portal products end to end. Before this, I completed internships in automation testing (a1qa) and in manual and API testing (Zensoft Lab).\n\n" +
+      (matched ? "Your requirements match work I have already done:\n" : "What I can bring to your team:\n") +
+      have.map(function (s) { return "• " + s.have; }).join("\n") + "\n\n" +
+      "My POS Automation Framework (Python, Pytest, pywinauto, Playwright) has caught real defects in production code, such as wrong VAT on purchases and sessions that never closed on the server.\n\n";
+    if (gaps.length) {
+      var g = gaps.slice(0, 2).map(function (s) { return s.gap; }).join(" and ");
+      t += "I have not yet worked with " + g + " professionally, but I learn new tools quickly and would ramp up fast.\n\n";
+    }
+    t += "I would welcome the chance to discuss how I can help your team ship reliable software.\n\n" +
+      "CV (PDF): " + CV_URL + "\n" +
+      "Portfolio: https://samiul501.github.io/MyPortfolio/\n" +
+      "GitHub: https://github.com/samiul501\n\n" +
+      "Thank you for your consideration.\n\n" +
+      "Best regards,\nSamiul Islam\n+880 1750-519617 | " + ACCOUNT;
+    return t;
+  }
+  function renderLetter() {
+    var desc = $("#clDesc").value, found = detectSkills(desc);
+    $("#clChips").innerHTML = found.length ? found.map(function (s) {
+      return '<label class="chip ' + (s.gap ? "gap" : "have") + '"><input type="checkbox" data-chip="' + s.id + '"' + (CL.off[s.id] ? "" : " checked") + "> " + esc(s.label) + (s.gap ? " (not on CV)" : "") + "</label>";
+    }).join("") : '<span class="muted small">No job description yet: the letter uses your strongest general points. Paste the description for a tailored letter.</span>';
+    var picked = found.filter(function (s) { return !CL.off[s.id]; });
+    $("#clOut").value = letter($("#clTitle").value, $("#clCompany").value, picked);
+  }
+  function openLetter(k) {
+    var j = JOBS[k] || {};
+    CL = { key: k, off: {} };
+    $("#clTitle").value = j.title || "";
+    $("#clCompany").value = j.company || "";
+    $("#clDesc").value = j.desc || "";
+    document.querySelector('.tab[data-tab="letter"]').click();
+    renderLetter();
+    window.scrollTo(0, 0);
+  }
+
   // ---------- sources ----------
   function renderSources() {
     $("#srcRows").innerHTML = (DATA.status || []).map(function (s) {
@@ -345,6 +419,13 @@
     if ((id = t.dataset.apply || t.dataset.mark || t.dataset.hr || t.dataset.portal || t.dataset.pmark)) {
       setTimeout(function () { add(id, metaFor(id)); }, 50);
     }
+    if ((id = t.dataset.cl)) { openLetter(id); return; }
+    if (t.id === "clCopy") {
+      var out = $("#clOut");
+      (navigator.clipboard ? navigator.clipboard.writeText(out.value) : Promise.reject()).catch(function () { out.select(); document.execCommand("copy"); });
+      t.textContent = "Copied ✓"; setTimeout(function () { t.textContent = "Copy letter"; }, 1500);
+      return;
+    }
     if ((id = t.dataset.undo)) remove(id);
     if ((id = t.dataset.del)) { saveManual(manualJobs().filter(function (j) { return j.id !== id; })); renderJobs(); }
     if ((id = t.dataset.follow || t.dataset.followed) && live(id)) {
@@ -372,6 +453,8 @@
     }
   });
   ["#q", "#fitOnly", "#hideApplied"].forEach(function (s) { $(s).addEventListener("input", renderJobs); });
+  ["#clTitle", "#clCompany", "#clDesc"].forEach(function (s) { $(s).addEventListener("input", renderLetter); });
+  $("#clChips").addEventListener("change", function (e) { var id = e.target.dataset.chip; if (id) { CL.off[id] = !e.target.checked; renderLetter(); } });
   $("#stageFilter").addEventListener("change", renderTracker);
 
   $("#addForm").addEventListener("submit", function (e) {
@@ -415,6 +498,6 @@
   });
 
   migrate();
-  renderSources(); renderAll();
+  renderSources(); renderAll(); renderLetter();
   connect();
 })();

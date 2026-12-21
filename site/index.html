@@ -19,6 +19,7 @@
       <button class="tab" data-tab="hr">HR emails <span id="cHr" class="pill"></span></button>
       <button class="tab" data-tab="portals">Portals <span id="cPortals" class="pill"></span></button>
       <button class="tab" data-tab="tracker">Tracker <span id="cTrack" class="pill"></span><span id="cDue" class="pill due" hidden></span></button>
+      <button class="tab" data-tab="letter">Cover letter</button>
       <button class="tab" data-tab="add">+ Add job</button>
       <button class="tab" data-tab="sources">Sources</button>
     </nav>
@@ -84,6 +85,18 @@
       </div>
       <div id="ghConnected" hidden><p class="muted">Connected on this browser. <button class="linkish" id="ghDisconnect" type="button">Disconnect this browser</button></p></div>
     </details>
+  </section>
+
+  <section id="letter" class="panel">
+    <p class="muted">Press <b>Cover letter</b> on any job card, or fill this in yourself for a job from LinkedIn, Facebook or anywhere else. The letter uses only facts from your CV. Paste the job description to tailor it; untick any skill that the post does not really ask for.</p>
+    <div class="form cl">
+      <label>Job title<input id="clTitle" placeholder="SQA Engineer"></label>
+      <label>Company<input id="clCompany" placeholder="Company name"></label>
+      <label class="wide">Job description (paste)<textarea id="clDesc" rows="6" placeholder="Paste the job post here: requirements, responsibilities…"></textarea></label>
+      <div class="wide"><b class="small">Skills found in the post</b><div id="clChips" class="chips"></div></div>
+      <label class="wide">Your cover letter<textarea id="clOut" rows="20"></textarea></label>
+      <div class="wide"><button class="btn" id="clCopy" type="button">Copy letter</button> <span class="muted small">Read it once before sending; you can edit the text in the box.</span></div>
+    </div>
   </section>
 
   <section id="add" class="panel">
