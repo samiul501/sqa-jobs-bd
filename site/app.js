@@ -9,7 +9,10 @@
   function $(s) { return document.querySelector(s); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function today() { return new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }); }
-  function getApplied(k) { return localStorage.getItem("applied:" + k); }
+  var SAVED = window.APPLIED || {};
+  var BYID = {};
+  (window.JOBS_DATA && window.JOBS_DATA.jobs || []).forEach(function (j) { if (j.url && SAVED[j.url]) BYID[j.id] = SAVED[j.url]; });
+  function getApplied(k) { return localStorage.getItem("applied:" + k) || SAVED[k] || BYID[k] || null; }
   function setApplied(k, on) { on ? localStorage.setItem("applied:" + k, today()) : localStorage.removeItem("applied:" + k); }
 
   function body(company) {
@@ -76,7 +79,7 @@
     var lvl = j.level === "fit" ? '<span class="tag fit">Junior-friendly</span>' : j.level === "senior" ? '<span class="tag senior">Senior</span>' : "";
     var actions = "";
     if (j.email) actions += '<a class="btn" target="_blank" rel="noopener" data-apply="' + esc(j.id) + '" href="' + esc(gmailUrl(j.email, subjectFor(j.title), j.company)) + '">Apply by Email</a>';
-    if (j.url) actions += '<a class="btn ' + (j.email ? "ghost" : "") + '" target="_blank" rel="noopener" data-open="' + esc(j.id) + '" href="' + esc(j.url) + '">' + (j.email ? "View post" : "Apply on site") + "</a>";
+    if (j.url) actions += '<a class="btn ' + (j.email ? "ghost" : "") + '" target="_blank" rel="noopener" ' + (j.email ? "data-view" : "data-open") + '="' + esc(j.id) + '" href="' + esc(j.url) + '">' + (j.email ? "View post" : "Apply on site") + "</a>";
     actions += applied
       ? '<span class="ok">&#10004; Applied ' + esc(applied) + '</span> <button class="linkish" data-undo="' + esc(j.id) + '">undo</button>'
       : '<button class="linkish" data-mark="' + esc(j.id) + '">mark applied</button>';
@@ -118,7 +121,7 @@
       var open = /open now/i.test(p.note);
       return '<tr class="' + (d ? "done" : "") + '"><td><b>' + esc(p.company) + "</b>" + (open ? ' <span class="new" style="position:static">OPEN</span>' : "") +
         "</td><td>" + esc(p.type) + "</td><td>" + esc(p.note) + "</td><td>" +
-        '<a class="btn small" target="_blank" rel="noopener" href="' + esc(p.url) + '">Open portal</a> ' +
+        '<a class="btn small" target="_blank" rel="noopener" data-portal="' + esc(k) + '" href="' + esc(p.url) + '">Open portal</a> ' +
         (d ? '<span class="ok">&#10004; ' + esc(d) + '</span> <button class="linkish" data-pundo="' + esc(k) + '">undo</button>'
            : '<button class="linkish" data-pmark="' + esc(k) + '">mark applied</button>') + "</td></tr>";
     }).join("");
@@ -141,6 +144,8 @@
       return;
     }
     if ((id = t.dataset.apply)) { if (!getApplied(id)) setApplied(id, true); setTimeout(renderJobs, 50); }
+    if ((id = t.dataset.open) && !getApplied(id)) { setApplied(id, true); setTimeout(renderJobs, 50); }
+    if ((id = t.dataset.portal) && !getApplied(id)) { setApplied(id, true); setTimeout(renderPortals, 50); }
     if ((id = t.dataset.mark)) { setApplied(id, true); renderJobs(); }
     if ((id = t.dataset.undo)) { setApplied(id, false); renderJobs(); }
     if ((id = t.dataset.del)) { saveManual(manualJobs().filter(function (j) { return j.id !== id; })); renderJobs(); }
