@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T07:28:36+00:00",
+ "updated": "2026-12-21T07:56:13+00:00",
  "status": [
   {
    "source": "QA Brains",
@@ -8,6 +8,11 @@
   },
   {
    "source": "Lever: Field Nation",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Greenhouse: Kinetik",
    "ok": true,
    "count": 0
   },
@@ -23,8 +28,9 @@
   },
   {
    "source": "DataSoft Systems",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a"
   },
   {
    "source": "Appnap Technologies",
@@ -54,7 +60,7 @@
   {
    "source": "Riseup Labs",
    "ok": true,
-   "count": 3
+   "count": 2
   },
   {
    "source": "Vivasoft",
@@ -93,8 +99,9 @@
   },
   {
    "source": "Tiger IT",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a"
   },
   {
    "source": "Craftsmen",
@@ -148,8 +155,9 @@
   },
   {
    "source": "REVE Systems",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "HTTP Error 500: Internal Server Error"
   },
   {
    "source": "MediaSoft Data Systems",
@@ -158,9 +166,8 @@
   },
   {
    "source": "Apsis Solutions",
-   "ok": false,
-   "count": 0,
-   "error": "The read operation timed out"
+   "ok": true,
+   "count": 0
   },
   {
    "source": "Genex Infosys",
@@ -197,9 +204,156 @@
    "ok": false,
    "count": 0,
    "error": "blocked by robots.txt"
+  },
+  {
+   "source": "Polygon Technology",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Gigalogy",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "PalmPay Bangladesh",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Echologyx",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Mediusware",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "AppDevs",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Doin Tech",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Tekarsh",
+   "ok": false,
+   "count": 0,
+   "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a"
+  },
+  {
+   "source": "SJ Innovation",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "W3 Engineers",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "OnestTech",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Echoasoft",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "source": "aamarPay",
+   "ok": false,
+   "count": 0,
+   "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a"
+  },
+  {
+   "source": "Walton Digi-Tech",
+   "ok": false,
+   "count": 0,
+   "error": "[WinError 10054] An existing connection was forcibly closed by the remote host"
+  },
+  {
+   "source": "Eskimi",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Jamuna Bank",
+   "ok": false,
+   "count": 0,
+   "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a"
+  },
+  {
+   "source": "Islami Bank",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Dhrubok Infotech",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Intelligent Image Management",
+   "ok": true,
+   "count": 0
   }
  ],
  "jobs": [
+  {
+   "id": "fb600e7ccd3f",
+   "source": "Careers page",
+   "company": "Echoasoft",
+   "title": "QA Engineer",
+   "url": "https://echoasoft.com/career/senior-wordpress-qa-engineer/",
+   "email": null,
+   "location": "",
+   "published": null,
+   "deadline": null,
+   "exp_min": 3,
+   "exp_max": null,
+   "level": "senior",
+   "first_seen": "2026-12-21T07:56:13+00:00",
+   "last_seen": "2026-12-21T07:56:13+00:00"
+  },
+  {
+   "id": "00db6deca894",
+   "source": "Careers page",
+   "company": "Echoasoft",
+   "title": "WordPress QA Engineer Intern",
+   "url": "https://echoasoft.com/career/wordpress-qa-engineer-intern/",
+   "email": null,
+   "location": "",
+   "published": null,
+   "deadline": null,
+   "exp_min": null,
+   "exp_max": null,
+   "level": "unknown",
+   "first_seen": "2026-12-21T07:56:13+00:00",
+   "last_seen": "2026-12-21T07:56:13+00:00"
+  },
+  {
+   "id": "e6199694aa48",
+   "source": "Careers page",
+   "company": "Echoasoft",
+   "title": "Mid-Level QA Engineer",
+   "url": "https://echoasoft.com/career/",
+   "email": null,
+   "location": "",
+   "published": null,
+   "deadline": null,
+   "exp_min": 1,
+   "exp_max": 3,
+   "level": "fit",
+   "first_seen": "2026-12-21T07:56:13+00:00",
+   "last_seen": "2026-12-21T07:56:13+00:00"
+  },
   {
    "id": "d05d40c49479",
    "source": "Careers page",
@@ -214,7 +368,7 @@
    "exp_max": null,
    "level": "fit",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T07:28:36+00:00"
+   "last_seen": "2026-12-21T07:56:13+00:00"
   },
   {
    "id": "09e0023d08a4",
@@ -230,23 +384,7 @@
    "exp_max": null,
    "level": "senior",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T07:28:36+00:00"
-  },
-  {
-   "id": "462ddfd6b691",
-   "source": "Careers page",
-   "company": "Riseup Labs",
-   "title": "Quality Analyst",
-   "url": "https://careers-page.com/riseup-labs/job/L9895676",
-   "email": null,
-   "location": "",
-   "published": null,
-   "deadline": null,
-   "exp_min": 1,
-   "exp_max": 2,
-   "level": "fit",
-   "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T07:28:36+00:00"
+   "last_seen": "2026-12-21T07:56:13+00:00"
   },
   {
    "id": "52f8da8c79ad",
@@ -262,7 +400,7 @@
    "exp_max": 3,
    "level": "fit",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T07:28:36+00:00"
+   "last_seen": "2026-12-21T07:56:13+00:00"
   }
  ]
 }

@@ -17,6 +17,7 @@
     <nav>
       <button class="tab active" data-tab="jobs">Jobs <span id="cJobs" class="pill"></span></button>
       <button class="tab" data-tab="hr">HR emails <span id="cHr" class="pill"></span></button>
+      <button class="tab" data-tab="portals">Portals <span id="cPortals" class="pill"></span></button>
       <button class="tab" data-tab="add">+ Add job</button>
       <button class="tab" data-tab="sources">Sources</button>
     </nav>
@@ -37,6 +38,11 @@
   <section id="hr" class="panel">
     <p class="muted">Companies you can email directly. Clicking <b>Apply by Email</b> opens Gmail and marks the company as applied; attach your CV before sending.</p>
     <table class="tbl"><thead><tr><th>Company</th><th>Address</th><th>Status</th><th></th></tr></thead><tbody id="hrRows"></tbody></table>
+  </section>
+
+  <section id="portals" class="panel">
+    <p class="muted">Employers that hire QA but take applications only on their own portal or bdjobs. Open their page every week or two; create a profile once so you can apply fast.</p>
+    <table class="tbl"><thead><tr><th>Employer</th><th>Type</th><th>Recent QA hiring</th><th></th></tr></thead><tbody id="portalRows"></tbody></table>
   </section>
 
   <section id="add" class="panel">
@@ -63,6 +69,7 @@
 
 <script src="data/jobs.js"></script>
 <script src="data/companies.js"></script>
+<script src="data/portals.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

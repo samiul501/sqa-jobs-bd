@@ -196,5 +196,77 @@ window.COMPANIES = [
   "subject": null,
   "applied": true,
   "bounced": false
+ },
+ {
+  "company": "Echologyx (UK)",
+  "email": "careers@echologyx.com",
+  "source": "Official careers site – SQA posts in 2026",
+  "verified": true,
+  "subject": null,
+  "applied": false,
+  "bounced": false
+ },
+ {
+  "company": "Mediusware",
+  "email": "hr@mediusware.com",
+  "source": "Official careers page – SQA hires 2025-26",
+  "verified": true,
+  "subject": null,
+  "applied": false,
+  "bounced": false
+ },
+ {
+  "company": "AppDevs",
+  "email": "career@appdevs.net",
+  "source": "Own 2025 Junior SQA job post",
+  "verified": true,
+  "subject": null,
+  "applied": false,
+  "bounced": false
+ },
+ {
+  "company": "Intelligent Image Management (IIML)",
+  "email": "jobs@iimdirect.com",
+  "source": "Official careers page (no QA post seen)",
+  "verified": true,
+  "subject": null,
+  "applied": false,
+  "bounced": false
+ },
+ {
+  "company": "InfinitiBit",
+  "email": "hr@infinitibit.com",
+  "source": "2025 SQA post on QA Brains",
+  "verified": false,
+  "subject": null,
+  "applied": false,
+  "bounced": false
+ },
+ {
+  "company": "Nagad",
+  "email": "recruitment@nagad.com.bd",
+  "source": "Nagad job ad in news (2024)",
+  "verified": false,
+  "subject": null,
+  "applied": false,
+  "bounced": false
+ },
+ {
+  "company": "bKash",
+  "email": "career@bkash.com",
+  "source": "LinkedIn reposts of bKash ads (2025)",
+  "verified": false,
+  "subject": null,
+  "applied": false,
+  "bounced": false
+ },
+ {
+  "company": "Jamuna Bank",
+  "email": "career@jamunabank.com.bd",
+  "source": "Bank's 2024 job post (QA Officer)",
+  "verified": false,
+  "subject": null,
+  "applied": false,
+  "bounced": false
  }
 ];

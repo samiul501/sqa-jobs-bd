@@ -109,6 +109,21 @@
     $("#cHr").textContent = pending;
   }
 
+  // ---------- portals ----------
+  function renderPortals() {
+    var list = window.PORTALS || [];
+    $("#cPortals").textContent = list.length;
+    $("#portalRows").innerHTML = list.map(function (p) {
+      var k = "portal:" + p.company, d = getApplied(k);
+      var open = /open now/i.test(p.note);
+      return '<tr class="' + (d ? "done" : "") + '"><td><b>' + esc(p.company) + "</b>" + (open ? ' <span class="new" style="position:static">OPEN</span>' : "") +
+        "</td><td>" + esc(p.type) + "</td><td>" + esc(p.note) + "</td><td>" +
+        '<a class="btn small" target="_blank" rel="noopener" href="' + esc(p.url) + '">Open portal</a> ' +
+        (d ? '<span class="ok">&#10004; ' + esc(d) + '</span> <button class="linkish" data-pundo="' + esc(k) + '">undo</button>'
+           : '<button class="linkish" data-pmark="' + esc(k) + '">mark applied</button>') + "</td></tr>";
+    }).join("");
+  }
+
   // ---------- sources ----------
   function renderSources() {
     $("#srcRows").innerHTML = (DATA.status || []).map(function (s) {
@@ -131,6 +146,8 @@
     if ((id = t.dataset.del)) { saveManual(manualJobs().filter(function (j) { return j.id !== id; })); renderJobs(); }
     if ((id = t.dataset.hr)) { if (!getApplied(id)) setApplied(id, true); setTimeout(renderHr, 50); }
     if ((id = t.dataset.hrundo)) { setApplied(id, false); renderHr(); }
+    if ((id = t.dataset.pmark)) { setApplied(id, true); renderPortals(); }
+    if ((id = t.dataset.pundo)) { setApplied(id, false); renderPortals(); }
   });
   ["#q", "#fitOnly", "#hideApplied"].forEach(function (s) { $(s).addEventListener("input", renderJobs); });
 
@@ -150,5 +167,5 @@
     renderJobs();
   });
 
-  renderSources(); renderJobs(); renderHr();
+  renderSources(); renderJobs(); renderHr(); renderPortals();
 })();

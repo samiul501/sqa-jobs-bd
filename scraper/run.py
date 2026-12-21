@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from sources import CAREER_PAGES, LEVER, QABRAINS_API  # noqa: E402
+from sources import CAREER_PAGES, GREENHOUSE, LEVER, PORTALS, QABRAINS_API  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "site" / "data" / "jobs.json"
@@ -32,6 +32,7 @@ QA_RE = re.compile(r"\b(S?QA|Q\.A\.|Quality Assurance|Quality (Engineer|Analyst)
                    r"Test Automation|Automation (Test|QA)\w*|SDET|Tester)\b", re.I)
 ROLE_HINT = re.compile(r"engineer|tester|intern|executive|lead|analyst|specialist|associate|trainee|officer", re.I)
 JOB_URL_HINT = re.compile(r"career|job|position|vacanc|opening|apply|recruit|role", re.I)
+NON_SOFTWARE_RE = re.compile(r"call cent(er|re)|\bBPO\b|IB/OB|inbound/outbound", re.I)
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 EXP_RE = re.compile(r"(?:(\d{1,2})\s*(?:\+|plus)?\s*(?:-|–|to)\s*(\d{1,2})|(?:at\s*least|minimum|min\.?)\s*(\d{1,2})|(\d{1,2})\s*\+?)"
                     r"\s*(?:\+\s*)?years?", re.I)
@@ -181,6 +182,18 @@ def from_lever(name, slug):
     return jobs
 
 
+def from_greenhouse(name, slug):
+    jobs = []
+    data = json.loads(get(f"https://boards-api.greenhouse.io/v1/boards/{slug}/jobs?content=true", "application/json"))
+    for p in data.get("jobs", []):
+        title, loc = p.get("title", ""), (p.get("location") or {}).get("name", "") or ""
+        if not QA_RE.search(title) or not re.search(r"bangladesh|dhaka|remote", loc, re.I):
+            continue
+        jobs.append(job("Greenhouse", name, title, p["absolute_url"], location=loc,
+                        published=(p.get("updated_at") or "")[:10] or None, text=text_of(html.unescape(p.get("content", "")))))
+    return jobs
+
+
 def from_career_page(name, url, hr_email, known_urls):
     page = get(url)
     seen, jobs = set(), []
@@ -213,6 +226,9 @@ def from_career_page(name, url, hr_email, known_urls):
             d = page if j["url"] == url else get(j["url"])
             fetched += 1
             t = text_of(d)
+            if NON_SOFTWARE_RE.search(t):          # call-centre / BPO "quality" roles
+                j["drop"] = True
+                continue
             em = emails_in(d)
             if em:
                 j["email"] = next((e for e in em if re.match(r"(hr|career|job|recruit|talent|cv)", e)), em[0])
@@ -223,7 +239,7 @@ def from_career_page(name, url, hr_email, known_urls):
                 j["deadline"] = m.group(1).strip()
         except Exception:
             pass
-    return jobs
+    return [j for j in jobs if not j.get("drop")]
 
 
 def _links(page):
@@ -251,6 +267,8 @@ def main():
     found += run_source("QA Brains", from_qabrains)
     for name, slug in LEVER:
         found += run_source(f"Lever: {name}", from_lever, name, slug)
+    for name, slug in GREENHOUSE:
+        found += run_source(f"Greenhouse: {name}", from_greenhouse, name, slug)
     for name, url, em in CAREER_PAGES:
         found += run_source(name, from_career_page, name, url, em, known_urls)
 
@@ -273,6 +291,8 @@ def main():
            "jobs": sorted(merged.values(), key=lambda j: j["first_seen"], reverse=True)}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    portals = [{"company": c, "type": t, "url": u, "note": n} for c, t, u, n in PORTALS]
+    (OUT_JS.parent / "portals.js").write_text("window.PORTALS = " + json.dumps(portals, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     OUT_JS.write_text("window.JOBS_DATA = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
     ok = sum(s["ok"] for s in status)
     print(f"{len(out['jobs'])} jobs | sources ok {ok}/{len(status)}")
