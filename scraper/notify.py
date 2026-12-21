@@ -1,8 +1,8 @@
 """Send an alert when the scraper finds new jobs.
 
-1. Always: opens a GitHub issue that @mentions the owner, so GitHub emails him.
-2. Optional: if MAIL_USERNAME and MAIL_APP_PASSWORD secrets exist, also sends
-   a direct Gmail message (Gmail app password, never the real password).
+Sends one direct Gmail message (MAIL_USERNAME + MAIL_APP_PASSWORD secrets).
+Only if that is not set up or fails, it opens a GitHub issue that @mentions
+the owner instead, so an alert is never lost.
 """
 import json
 import os
@@ -36,19 +36,35 @@ fit = sum(1 for j in jobs if j.get("level") == "fit")
 title = f"{len(jobs)} new SQA job(s)" + (f", {fit} junior-friendly" if fit else "")
 body = f"@{OWNER} new jobs found by the tracker:\n\n" + "\n".join(line(j) for j in jobs) + f"\n\nOpen the site: {SITE}"
 
-token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
-if token and repo:
+def send_email():
+    user, pw = os.environ.get("MAIL_USERNAME"), os.environ.get("MAIL_APP_PASSWORD")
+    if not (user and pw):
+        return False
+    try:
+        msg = MIMEText(body.replace("**", "").replace(f"@{OWNER} ", ""), "plain", "utf-8")
+        msg["Subject"], msg["From"], msg["To"] = "[SQA Jobs] " + title, user, os.environ.get("MAIL_TO") or user
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
+            s.login(user, pw)
+            s.send_message(msg)
+        print("email sent to", msg["To"])
+        return True
+    except Exception as e:
+        print("email failed:", e)
+        return False
+
+
+def open_issue():
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not (token and repo):
+        return
     req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues", method="POST",
                                  data=json.dumps({"title": title, "body": body, "labels": ["new-jobs"]}).encode(),
                                  headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
     with urllib.request.urlopen(req) as r:
         print("issue created:", json.load(r).get("html_url"))
 
-user, pw = os.environ.get("MAIL_USERNAME"), os.environ.get("MAIL_APP_PASSWORD")
-if user and pw:
-    msg = MIMEText(body.replace("**", "").replace(f"@{OWNER} ", ""), "plain", "utf-8")
-    msg["Subject"], msg["From"], msg["To"] = "[SQA Jobs] " + title, user, os.environ.get("MAIL_TO") or user
-    with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
-        s.login(user, pw)
-        s.send_message(msg)
-    print("email sent to", msg["To"])
+
+# One alert only: the direct Gmail message. The GitHub issue is a fallback
+# used only when Gmail is not set up or sending fails.
+if not send_email():
+    open_issue()
