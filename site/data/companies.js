@@ -5,7 +5,7 @@ window.COMPANIES = [
   "source": "Official site: Junior SQA Engineer post open",
   "verified": true,
   "subject": "Application for Junior SQA Engineer – Samiul Islam",
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -14,7 +14,7 @@ window.COMPANIES = [
   "source": "Official careers page (HR department) – ERP company",
   "verified": true,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -41,7 +41,7 @@ window.COMPANIES = [
   "source": "Official careers page (open applications welcome)",
   "verified": true,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -50,7 +50,7 @@ window.COMPANIES = [
   "source": "Official careers page",
   "verified": true,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -59,7 +59,7 @@ window.COMPANIES = [
   "source": "Official job page (recent post was Senior SQA)",
   "verified": true,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -131,7 +131,7 @@ window.COMPANIES = [
   "source": "Nov 2026 QA post (closed)",
   "verified": false,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -140,7 +140,7 @@ window.COMPANIES = [
   "source": "Oct 2026 QA post (closed)",
   "verified": false,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -149,7 +149,7 @@ window.COMPANIES = [
   "source": "2026 job post (expired)",
   "verified": false,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -158,7 +158,7 @@ window.COMPANIES = [
   "source": "2021 job post",
   "verified": false,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -167,7 +167,7 @@ window.COMPANIES = [
   "source": "Junior SQA post on a job board – address not fully certain",
   "verified": false,
   "subject": "Application for Junior SQA Engineer – Samiul Islam",
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -176,7 +176,7 @@ window.COMPANIES = [
   "source": "LinkedIn posts (search snippet)",
   "verified": false,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -185,7 +185,7 @@ window.COMPANIES = [
   "source": "Aug 2026 QA post (closed)",
   "verified": false,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  },
  {
@@ -194,7 +194,7 @@ window.COMPANIES = [
   "source": "2018 SQA post (old)",
   "verified": false,
   "subject": null,
-  "applied": false,
+  "applied": true,
   "bounced": false
  }
 ];
