@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T09:38:47+00:00",
+ "updated": "2026-12-21T10:13:29+00:00",
  "status": [
   {
    "source": "QA Brains",
@@ -98,9 +98,8 @@
   },
   {
    "source": "Tiger IT",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP Error 404: Not Found"
+   "ok": true,
+   "count": 0
   },
   {
    "source": "Craftsmen",
@@ -240,8 +239,9 @@
   },
   {
    "source": "Tekarsh",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "<urlopen error timed out>"
   },
   {
    "source": "SJ Innovation",
@@ -318,7 +318,7 @@
    "exp_max": null,
    "level": "fit",
    "first_seen": "2026-12-21T09:38:47+00:00",
-   "last_seen": "2026-12-21T09:38:47+00:00"
+   "last_seen": "2026-12-21T10:13:29+00:00"
   },
   {
    "id": "fb600e7ccd3f",
@@ -334,7 +334,7 @@
    "exp_max": null,
    "level": "senior",
    "first_seen": "2026-12-21T07:56:13+00:00",
-   "last_seen": "2026-12-21T09:38:47+00:00"
+   "last_seen": "2026-12-21T10:13:29+00:00"
   },
   {
    "id": "00db6deca894",
@@ -350,7 +350,7 @@
    "exp_max": null,
    "level": "unknown",
    "first_seen": "2026-12-21T07:56:13+00:00",
-   "last_seen": "2026-12-21T09:38:47+00:00"
+   "last_seen": "2026-12-21T10:13:29+00:00"
   },
   {
    "id": "e6199694aa48",
@@ -366,7 +366,7 @@
    "exp_max": 3,
    "level": "fit",
    "first_seen": "2026-12-21T07:56:13+00:00",
-   "last_seen": "2026-12-21T09:38:47+00:00"
+   "last_seen": "2026-12-21T10:13:29+00:00"
   },
   {
    "id": "09e0023d08a4",
@@ -382,7 +382,7 @@
    "exp_max": null,
    "level": "senior",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T09:38:47+00:00"
+   "last_seen": "2026-12-21T10:13:29+00:00"
   },
   {
    "id": "52f8da8c79ad",
@@ -398,7 +398,7 @@
    "exp_max": 3,
    "level": "fit",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T09:38:47+00:00"
+   "last_seen": "2026-12-21T10:13:29+00:00"
   }
  ]
 }
