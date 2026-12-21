@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>SQA Jobs BD</title>
-<link rel="stylesheet" href="style.css?v=202612211711">
+<link rel="stylesheet" href="style.css?v=202612211729">
 </head>
 <body>
 <header>
@@ -32,6 +32,7 @@
       <input id="q" type="search" placeholder="Search title or company…">
       <label><input type="checkbox" id="fitOnly" checked> Junior-friendly only</label>
       <label><input type="checkbox" id="hideApplied"> Hide applied</label>
+      <label>Sort <select id="sortBy"><option value="new">Newest first</option><option value="match">Best CV match first</option></select></label>
     </div>
     <div id="jobList" class="grid"></div>
     <p id="empty" class="muted" hidden>No jobs match. Untick "Junior-friendly only" or check the Sources tab.</p>
@@ -94,6 +95,7 @@
       <label>Company<input id="clCompany" placeholder="Company name"></label>
       <label class="wide">Job description (paste)<textarea id="clDesc" rows="6" placeholder="Paste the job post here: requirements, responsibilities…"></textarea></label>
       <div class="wide"><b class="small">Skills found in the post</b><div id="clChips" class="chips"></div></div>
+      <div class="wide report" id="clReport"></div>
       <label class="wide">Your cover letter<textarea id="clOut" rows="20"></textarea></label>
       <div class="wide"><button class="btn" id="clCopy" type="button">Copy letter</button> <span class="muted small">Read it once before sending; you can edit the text in the box.</span></div>
     </div>
@@ -125,6 +127,6 @@
 <script src="data/companies.js"></script>
 <script src="data/portals.js"></script>
 <script src="data/applied.js"></script>
-<script src="app.js?v=202612211711"></script>
+<script src="app.js?v=202612211729"></script>
 </body>
 </html>

@@ -201,6 +201,12 @@
       if (hideApplied && live(jobKey(j))) return false;
       return !q || (j.title + " " + j.company).toLowerCase().indexOf(q) >= 0;
     });
+    if ($("#sortBy").value === "match") {
+      list.sort(function (a, b) {
+        var x = matchInfo(a.desc, a.exp_min), y = matchInfo(b.desc, b.exp_min);
+        return ((y && y.pct) || -1) - ((x && x.pct) || -1);
+      });
+    }
     $("#cJobs").textContent = list.length;
     $("#empty").hidden = list.length > 0;
     $("#jobList").innerHTML = list.map(card).join("");
@@ -209,6 +215,8 @@
   function card(j) {
     var k = jobKey(j), label = statusLabel(k);
     var isNew = j.first_seen && (Date.now() - new Date(j.first_seen)) < 48 * 3600 * 1000;
+    var mi = matchInfo(j.desc, j.exp_min);
+    var badge = mi && mi.pct != null ? '<span class="tag mtag ' + matchClass(mi.pct) + '" title="Skills in this post that are on your CV">CV match ' + mi.pct + "%</span>" : "";
     var lvl = j.level === "fit" ? '<span class="tag fit">Junior-friendly</span>' : j.level === "senior" ? '<span class="tag senior">Senior</span>' : "";
     var actions = "";
     if (j.email) actions += '<a class="btn" target="_blank" rel="noopener" data-apply="' + esc(k) + '" href="' + esc(gmailUrl(j.email, subjectFor(j.title), j.company)) + '">Apply by Email</a>';
@@ -220,7 +228,7 @@
     if (j.manual) actions += ' <button class="linkish" data-del="' + esc(j.id) + '">delete</button>';
     return '<article class="card' + (label ? " applied" : "") + '">' + (isNew ? '<span class="new">NEW</span>' : "") +
       "<h3>" + esc(j.title) + '</h3><div class="company">' + esc(j.company) + "</div>" +
-      '<div class="meta"><span class="tag">' + esc(expText(j)) + "</span>" + lvl +
+      '<div class="meta">' + badge + '<span class="tag">' + esc(expText(j)) + "</span>" + lvl +
       (j.deadline ? '<span class="tag dl">Deadline: ' + esc(j.deadline) + "</span>" : "") +
       (j.location ? '<span class="tag">' + esc(j.location) + "</span>" : "") +
       '<span class="tag">via ' + esc(j.source) + "</span></div>" +
@@ -333,11 +341,35 @@
     { id: "domain", label: "ERP / POS / business apps", re: /\berp\b|\bpos\b|accounting|inventory|finance|fintech|retail|e-?commerce|banking|payment/i, have: "Business domain: I test an ERP (Purchase, Sales, Inventory, Production, Accounts), a retail POS and an e-commerce storefront, including multi-level approval workflows." },
     { id: "ai", label: "AI tools", re: /\bai\b|artificial intelligence|llm|chatgpt|copilot|claude|machine learning/i, have: "AI-assisted testing: I use Claude Code daily, and in my AI-QA framework AI agents turn a requirement into test cases, tests and a report, with a person reviewing anything risky." },
     { id: "security", label: "Security", re: /security|owasp|penetration|vulnerab/i, have: "Security testing: my AutonomaPI agent probes APIs for security weaknesses, and I include security cases in my test design." },
-    { id: "mobile", label: "Mobile testing", re: /mobile|android|\bios\b|appium/i, gap: "mobile app testing" },
-    { id: "cypress", label: "Cypress", re: /cypress/i, gap: "Cypress" },
-    { id: "java", label: "Java", re: /\bjava\b(?!script)|testng|junit/i, gap: "Java-based test frameworks" },
-    { id: "csharp", label: "C# / .NET", re: /c#|\.net\b|nunit/i, gap: "C# and .NET test tools" }
+    { id: "mobile", label: "Mobile testing", re: /mobile|android|\bios\b|appium/i, gap: "mobile app testing",
+      tip: "Appium দিয়ে একটা ছোট Android app-এর test project বানিয়ে GitHub-এ রাখুন (login, form, swipe)। তারপর CV-র Projects-এ যোগ করুন।" },
+    { id: "cypress", label: "Cypress", re: /cypress/i, gap: "Cypress",
+      tip: "AI-QA Framework-এর ৫–১০টা test Cypress-এ লিখে আলাদা repo বানান। Playwright জানেন, তাই ১–২ দিনেই হবে।" },
+    { id: "java", label: "Java", re: /\bjava\b(?!script)|testng|junit/i, gap: "Java-based test frameworks",
+      tip: "Selenium + Java + TestNG দিয়ে একটা ছোট Page Object Model framework বানান। Selenium আগে থেকেই জানেন।" },
+    { id: "csharp", label: "C# / .NET", re: /c#|\.net\b|nunit|specflow/i, gap: "C# and .NET test tools",
+      tip: "C# + NUnit দিয়ে Selenium বা Playwright for .NET-এ কয়েকটা test লিখে GitHub-এ রাখুন।" },
+    { id: "bdd", label: "BDD / Cucumber", re: /\bbdd\b|cucumber|gherkin/i, gap: "BDD tools such as Cucumber",
+      tip: "Gherkin (Given/When/Then) শিখে Playwright + Cucumber বা pytest-bdd দিয়ে ছোট উদাহরণ বানান।" },
+    { id: "istqb", label: "ISTQB", re: /istqb|ctfl/i, gap: "", inLetter: false,
+      tip: "ISTQB Foundation Level (CTFL) পরীক্ষা দিন। বাংলাদেশ থেকে কোথায় দেওয়া যায়, istqb.org-এর exam provider তালিকায় দেখে নিন।" },
+    { id: "docker", label: "Docker", re: /docker|container/i, gap: "Docker",
+      tip: "আপনার কোনো automation suite Docker-এ চালানোর একটা Dockerfile যোগ করুন।" },
+    { id: "cloud", label: "Cloud (AWS/Azure)", re: /\baws\b|azure|gcp/i, gap: "cloud platforms",
+      tip: "AWS free tier-এ একটা ছোট app deploy করে তার API test করে দেখুন। কাজটা সত্যি করার পরই CV-তে লিখবেন।" },
+    { id: "linux", label: "Linux", re: /linux|unix|shell script|bash/i, gap: "Linux",
+      tip: "Linux-এর মৌলিক command (ls, grep, tail, log দেখা) অনুশীলন করুন। Server log দেখে bug খোঁজা interview-এ কাজে লাগে।" },
+    { id: "tms", label: "TestRail / Zephyr", re: /testrail|zephyr|xray|qtest|testlink/i, gap: "test management tools such as TestRail",
+      tip: "TestRail বা Zephyr-এর free trial খুলে কয়েকটা test case আর test run বানিয়ে দেখুন।" },
+    { id: "access", label: "Accessibility", re: /accessibility|wcag|a11y/i, gap: "accessibility testing",
+      tip: "axe DevTools বা Lighthouse দিয়ে একটা site-এর accessibility audit করে ছোট report বানান।" }
+,
+    { id: "wordpress", label: "WordPress", re: /wordpress|woocommerce/i, gap: "WordPress plugin testing",
+      tip: "LocalWP দিয়ে কম্পিউটারে একটা WordPress site চালিয়ে কয়েকটা plugin-এর test case লিখুন; Health Check আর Query Monitor plugin ব্যবহার করে দেখুন।" },
+    { id: "php", label: "PHP", re: /\bphp\b/i, gap: "PHP",
+      tip: "PHP-র মৌলিক syntax পড়ে নিন; WordPress বা Laravel-এর code আর error log বুঝতে কাজে লাগবে।" }
   ];
+  var CV_START = new Date("2025-09-01");   // first QA internship
   var DEFAULT_SKILLS = ["manual", "domain", "api", "playwright", "process"];
   var CL = { key: null, off: {} };
 
@@ -347,9 +379,44 @@
     found.sort(function (a, b) { return a.at - b.at; });
     return found.map(function (f) { return f.s; });
   }
+  function myYears() { return Math.round((Date.now() - CV_START) / (365.25 * 86400000) * 10) / 10; }
+  function expFromText(text) {
+    var m = /(\d{1,2})\s*\+?\s*(?:-|–|to)?\s*(\d{1,2})?\s*\+?\s*years?/i.exec(text || "");
+    return m ? +m[1] : null;
+  }
+  // {pct, have:[skills], gaps:[skills], need, mine} or null when there is no description
+  function matchInfo(desc, expMin) {
+    if (!desc || desc.length < 40) return null;
+    var found = detectSkills(desc);
+    var have = found.filter(function (s) { return s.have; }), gaps = found.filter(function (s) { return s.tip; });
+    var total = have.length + gaps.length;
+    var need = expMin != null ? expMin : expFromText(desc);
+    return { pct: total ? Math.round(100 * have.length / total) : null, have: have, gaps: gaps, need: need, mine: myYears() };
+  }
+  function matchClass(p) { return p == null ? "" : p >= 75 ? "m-high" : p >= 50 ? "m-mid" : "m-low"; }
+  function renderReport() {
+    var info = matchInfo($("#clDesc").value, null);
+    var el = $("#clReport");
+    if (!info) { el.innerHTML = '<p class="muted small">Job description দিলে এখানে CV-র সাথে মিলের হিসাব আর পরামর্শ দেখাবে।</p>'; return; }
+    var h = '<div class="mscore ' + matchClass(info.pct) + '"><b>' + (info.pct == null ? "–" : info.pct + "%") + "</b> CV match</div>" +
+      '<p class="small">Job-এ চাওয়া skill-এর মধ্যে আপনার CV-তে আছে <b>' + info.have.length + "</b>টা, নেই <b>" + info.gaps.length + "</b>টা।</p>";
+    if (info.need != null) {
+      h += info.need > info.mine
+        ? '<p class="small warn">অভিজ্ঞতা চাওয়া <b>' + info.need + "+ বছর</b>, আপনার internship মিলিয়ে প্রায় <b>" + info.mine + " বছর</b>। তবু আবেদন করুন; cover letter-এ বছরের সংখ্যা না লিখে কাজের প্রমাণ দেখান।</p>"
+        : '<p class="small ok">অভিজ্ঞতা চাওয়া ' + info.need + "+ বছর: আপনার প্রায় " + info.mine + " বছর, মিলে যায় ✓</p>";
+    }
+    if (/b\.?sc|bachelor|cse|computer science/i.test($("#clDesc").value)) h += '<p class="small ok">Degree চাওয়া আছে: আপনার BSc in CSE মিলে যায় ✓</p>';
+    h += '<h4>✅ CV-তে আছে</h4><p class="small">' + (info.have.map(function (s) { return esc(s.label); }).join(", ") || "—") + "</p>";
+    if (info.gaps.length) {
+      h += "<h4>💡 যোগ করলে এই job-এর জন্য আরও ভালো হবে</h4><ul class=\"tips\">" + info.gaps.map(function (s) {
+        return "<li><b>" + esc(s.label) + "</b><br>" + esc(s.tip) + "</li>";
+      }).join("") + '</ul><p class="muted small">কাজটা সত্যি করার পরই CV-তে লিখবেন, আগে না।</p>';
+    }
+    el.innerHTML = h;
+  }
   function letter(title, company, picked) {
     var have = picked.filter(function (s) { return s.have; });
-    var gaps = picked.filter(function (s) { return s.gap; });
+    var gaps = picked.filter(function (s) { return s.gap && s.inLetter !== false; });
     var matched = have.length > 0;
     if (!matched) have = DEFAULT_SKILLS.map(function (id) { return SKILLS.filter(function (s) { return s.id === id; })[0]; });
     have = have.slice(0, 5);
@@ -374,10 +441,11 @@
   function renderLetter() {
     var desc = $("#clDesc").value, found = detectSkills(desc);
     $("#clChips").innerHTML = found.length ? found.map(function (s) {
-      return '<label class="chip ' + (s.gap ? "gap" : "have") + '"><input type="checkbox" data-chip="' + s.id + '"' + (CL.off[s.id] ? "" : " checked") + "> " + esc(s.label) + (s.gap ? " (not on CV)" : "") + "</label>";
+      return '<label class="chip ' + (s.have ? "have" : "gap") + '"><input type="checkbox" data-chip="' + s.id + '"' + (CL.off[s.id] ? "" : " checked") + "> " + esc(s.label) + (s.have ? "" : " (not on CV)") + "</label>";
     }).join("") : '<span class="muted small">No job description yet: the letter uses your strongest general points. Paste the description for a tailored letter.</span>';
     var picked = found.filter(function (s) { return !CL.off[s.id]; });
     $("#clOut").value = letter($("#clTitle").value, $("#clCompany").value, picked);
+    renderReport();
   }
   function openLetter(k) {
     var j = JOBS[k] || {};
@@ -452,7 +520,7 @@
       if (v && (it = live(id))) { it.notes = (it.notes || []).concat([{ d: todayIso(), t: v }]); touch(id); }
     }
   });
-  ["#q", "#fitOnly", "#hideApplied"].forEach(function (s) { $(s).addEventListener("input", renderJobs); });
+  ["#q", "#fitOnly", "#hideApplied", "#sortBy"].forEach(function (s) { $(s).addEventListener("input", renderJobs); });
   ["#clTitle", "#clCompany", "#clDesc"].forEach(function (s) { $(s).addEventListener("input", renderLetter); });
   $("#clChips").addEventListener("change", function (e) { var id = e.target.dataset.chip; if (id) { CL.off[id] = !e.target.checked; renderLetter(); } });
   $("#stageFilter").addEventListener("change", renderTracker);

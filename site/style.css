@@ -64,5 +64,14 @@ footer{padding-bottom:24px;font-size:12px}
 .form .wide{grid-column:1/-1}
 .form textarea{padding:9px 10px;border:1px solid #cfd8e6;border-radius:7px;font-size:14px;font-family:inherit;font-weight:400;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;cursor:pointer}
+.form label.chip,.chip{display:inline-flex;flex-direction:row;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;cursor:pointer}
 .chip.have{background:#e2f0d9;color:#375623}.chip.gap{background:#fff2cc;color:#7f6000}
+
+.mtag{font-weight:700}.m-high{background:#e2f0d9!important;color:#375623!important}.m-mid{background:#fff2cc!important;color:#7f6000!important}.m-low{background:#fbe3e4!important;color:#9C0006!important}
+.report{background:#f8fafc;border:1px solid #dde4ef;border-radius:10px;padding:12px 16px}
+.report h4{margin:12px 0 4px;font-size:14px;color:#1F3864}
+.mscore{display:inline-block;border-radius:10px;padding:6px 14px;font-size:14px}.mscore b{font-size:26px;margin-right:4px}
+.tips{margin:4px 0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.tips li{background:#fff8e6;border-left:4px solid #e0a800;padding:6px 10px;border-radius:4px}
+.warn{color:#8a4b00}
+.filters select{padding:6px 8px;border:1px solid #cfd8e6;border-radius:6px}
