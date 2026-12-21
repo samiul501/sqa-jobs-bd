@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SQA Jobs BD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <h1>SQA Jobs BD</h1>
+      <p class="sub" id="updated">Loading…</p>
+    </div>
+    <nav>
+      <button class="tab active" data-tab="jobs">Jobs <span id="cJobs" class="pill"></span></button>
+      <button class="tab" data-tab="hr">HR emails <span id="cHr" class="pill"></span></button>
+      <button class="tab" data-tab="add">+ Add job</button>
+      <button class="tab" data-tab="sources">Sources</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="jobs" class="panel active">
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search title or company…">
+      <label><input type="checkbox" id="fitOnly" checked> Junior-friendly only</label>
+      <label><input type="checkbox" id="hideApplied"> Hide applied</label>
+    </div>
+    <div id="jobList" class="grid"></div>
+    <p id="empty" class="muted" hidden>No jobs match. Untick "Junior-friendly only" or check the Sources tab.</p>
+  </section>
+
+  <section id="hr" class="panel">
+    <p class="muted">Companies you can email directly. Clicking <b>Apply by Email</b> opens Gmail and marks the company as applied; attach your CV before sending.</p>
+    <table class="tbl"><thead><tr><th>Company</th><th>Address</th><th>Status</th><th></th></tr></thead><tbody id="hrRows"></tbody></table>
+  </section>
+
+  <section id="add" class="panel">
+    <p class="muted">Saw a post on LinkedIn, Facebook or bdjobs? Add it here. It is saved in this browser only.</p>
+    <form id="addForm" class="form">
+      <label>Job title *<input name="title" required placeholder="Junior SQA Engineer"></label>
+      <label>Company *<input name="company" required></label>
+      <label>Post link<input name="url" type="url" placeholder="https://…"></label>
+      <label>Apply email<input name="email" type="email" placeholder="hr@company.com"></label>
+      <label>Experience (years)<input name="exp" placeholder="1-2"></label>
+      <label>Deadline<input name="deadline" type="date"></label>
+      <label>Source<select name="source"><option>LinkedIn</option><option>Facebook</option><option>bdjobs</option><option>Other</option></select></label>
+      <button type="submit" class="btn">Add job</button>
+    </form>
+  </section>
+
+  <section id="sources" class="panel">
+    <p class="muted">Checked automatically every 6 hours. bdjobs, LinkedIn and Facebook do not allow automated reading, so add their posts with <b>+ Add job</b> (or use their email job alerts).</p>
+    <table class="tbl"><thead><tr><th>Source</th><th>Status</th><th>QA jobs found</th></tr></thead><tbody id="srcRows"></tbody></table>
+  </section>
+</main>
+
+<footer class="wrap muted">Personal job tracker · data refreshes automatically</footer>
+
+<script src="data/jobs.js"></script>
+<script src="data/companies.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
