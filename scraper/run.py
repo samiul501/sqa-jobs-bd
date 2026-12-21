@@ -287,6 +287,8 @@ def main():
         if jid not in merged and j.get("last_seen", "") >= cutoff:
             merged[jid] = j
 
+    new_jobs = [j for jid, j in merged.items() if jid not in old]
+    (ROOT / "new_jobs.json").write_text(json.dumps(new_jobs if old else [], ensure_ascii=False, indent=1), encoding="utf-8")
     out = {"updated": now, "status": status,
            "jobs": sorted(merged.values(), key=lambda j: j["first_seen"], reverse=True)}
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
@@ -295,7 +297,7 @@ def main():
     (OUT_JS.parent / "portals.js").write_text("window.PORTALS = " + json.dumps(portals, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     OUT_JS.write_text("window.JOBS_DATA = " + json.dumps(out, ensure_ascii=False) + ";\n", encoding="utf-8")
     ok = sum(s["ok"] for s in status)
-    print(f"{len(out['jobs'])} jobs | sources ok {ok}/{len(status)}")
+    print(f"{len(out['jobs'])} jobs | {len(new_jobs) if old else 0} new | sources ok {ok}/{len(status)}")
     for s in status:
         print(("  OK  " if s["ok"] else "  ERR ") + f"{s['source']}: {s['count']}" + ("" if s["ok"] else f"  ({s['error']})"))
 

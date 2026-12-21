@@ -1,10 +1,11 @@
 name: Update jobs
 on:
   schedule:
-    - cron: "15 */6 * * *"   # every 6 hours
+    - cron: "15 */3 * * *"   # every 3 hours
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -15,6 +16,13 @@ jobs:
           python-version: "3.12"
       - run: pip install certifi
       - run: python scraper/run.py
+      - name: Alert on new jobs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_APP_PASSWORD: ${{ secrets.MAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python scraper/notify.py
       - name: Commit new data
         run: |
           git config user.name "jobs-bot"
