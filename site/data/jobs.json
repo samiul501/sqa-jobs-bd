@@ -305,22 +305,6 @@
  ],
  "jobs": [
   {
-   "id": "d05d40c49479",
-   "source": "Careers page",
-   "company": "Prolific Infotech",
-   "title": "Junior SQA",
-   "url": "https://www.prolificinfotech.com/junior-sqa",
-   "email": "career@prolificinfotech.com",
-   "location": "",
-   "published": null,
-   "deadline": null,
-   "exp_min": 1,
-   "exp_max": null,
-   "level": "fit",
-   "first_seen": "2026-12-21T09:06:53+00:00",
-   "last_seen": "2026-12-21T09:06:53+00:00"
-  },
-  {
    "id": "fb600e7ccd3f",
    "source": "Careers page",
    "company": "Echoasoft",
