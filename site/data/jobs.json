@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T08:03:04+00:00",
+ "updated": "2026-12-21T09:06:53+00:00",
  "status": [
   {
    "source": "QA Brains",
@@ -98,8 +98,9 @@
   },
   {
    "source": "Tiger IT",
-   "ok": true,
-   "count": 0
+   "ok": false,
+   "count": 0,
+   "error": "HTTP Error 404: Not Found"
   },
   {
    "source": "Craftsmen",
@@ -153,9 +154,8 @@
   },
   {
    "source": "REVE Systems",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP Error 500: Internal Server Error"
+   "ok": true,
+   "count": 0
   },
   {
    "source": "MediaSoft Data Systems",
@@ -240,9 +240,8 @@
   },
   {
    "source": "Tekarsh",
-   "ok": false,
-   "count": 0,
-   "error": "<urlopen error timed out>"
+   "ok": true,
+   "count": 0
   },
   {
    "source": "SJ Innovation",
@@ -306,6 +305,22 @@
  ],
  "jobs": [
   {
+   "id": "d05d40c49479",
+   "source": "Careers page",
+   "company": "Prolific Infotech",
+   "title": "Junior SQA",
+   "url": "https://www.prolificinfotech.com/junior-sqa",
+   "email": "career@prolificinfotech.com",
+   "location": "",
+   "published": null,
+   "deadline": null,
+   "exp_min": 1,
+   "exp_max": null,
+   "level": "fit",
+   "first_seen": "2026-12-21T09:06:53+00:00",
+   "last_seen": "2026-12-21T09:06:53+00:00"
+  },
+  {
    "id": "fb600e7ccd3f",
    "source": "Careers page",
    "company": "Echoasoft",
@@ -319,7 +334,7 @@
    "exp_max": null,
    "level": "senior",
    "first_seen": "2026-12-21T07:56:13+00:00",
-   "last_seen": "2026-12-21T08:03:04+00:00"
+   "last_seen": "2026-12-21T09:06:53+00:00"
   },
   {
    "id": "00db6deca894",
@@ -335,7 +350,7 @@
    "exp_max": null,
    "level": "unknown",
    "first_seen": "2026-12-21T07:56:13+00:00",
-   "last_seen": "2026-12-21T08:03:04+00:00"
+   "last_seen": "2026-12-21T09:06:53+00:00"
   },
   {
    "id": "e6199694aa48",
@@ -351,7 +366,7 @@
    "exp_max": 3,
    "level": "fit",
    "first_seen": "2026-12-21T07:56:13+00:00",
-   "last_seen": "2026-12-21T08:03:04+00:00"
+   "last_seen": "2026-12-21T09:06:53+00:00"
   },
   {
    "id": "09e0023d08a4",
@@ -367,7 +382,7 @@
    "exp_max": null,
    "level": "senior",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T08:03:04+00:00"
+   "last_seen": "2026-12-21T09:06:53+00:00"
   },
   {
    "id": "52f8da8c79ad",
@@ -383,7 +398,7 @@
    "exp_max": 3,
    "level": "fit",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T08:03:04+00:00"
+   "last_seen": "2026-12-21T09:06:53+00:00"
   }
  ]
 }
