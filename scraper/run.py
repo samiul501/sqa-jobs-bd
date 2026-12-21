@@ -18,7 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from sources import CAREER_PAGES, GREENHOUSE, LEVER, PORTALS, QABRAINS_API  # noqa: E402
+from sources import CAREER_PAGES, GREENHOUSE, LEVER, PORTALS, QABRAINS_API, SITEMAPS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_JSON = ROOT / "site" / "data" / "jobs.json"
@@ -212,6 +212,33 @@ def from_skilljobs():
     return jobs
 
 
+def from_sitemap(name, sitemap, hr_email, known_urls):
+    """Job pages listed in a careers sitemap; the title comes from the page itself."""
+    jobs = []
+    for url in re.findall(r"<loc>([^<]+)</loc>", get(sitemap, "application/xml")):
+        slug = urllib.parse.urlsplit(url).path.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+        if not QA_RE.search(slug):
+            continue
+        j = job("Careers page", name, slug.title(), url, email=hr_email)
+        if url not in known_urls:
+            try:
+                d = get(url)
+                m = re.search(r"(?is)<h1[^>]*>(.*?)</h1>", d) or re.search(r"(?is)<title[^>]*>(.*?)</title>", d)
+                if m:
+                    j["title"] = re.split(r"\s[|–-]\s", text_of(m.group(1)))[0][:140] or j["title"]
+                t = text_of(d)
+                j["desc"] = desc_from(t, j["title"])
+                em = emails_in(d)
+                if em and not j["email"]:
+                    j["email"] = next((e for e in em if re.match(r"(hr|career|job|recruit|talent|cv)", e)), em[0])
+                lo, hi = experience(t)
+                j["exp_min"], j["exp_max"], j["level"] = lo, hi, classify(j["title"], lo)
+            except Exception:
+                pass
+        jobs.append(j)
+    return jobs
+
+
 def from_lever(name, slug):
     jobs = []
     for p in json.loads(get(f"https://api.lever.co/v0/postings/{slug}?mode=json", "application/json")):
@@ -314,6 +341,8 @@ def main():
         found += run_source(f"Lever: {name}", from_lever, name, slug)
     for name, slug in GREENHOUSE:
         found += run_source(f"Greenhouse: {name}", from_greenhouse, name, slug)
+    for name, sm, em in SITEMAPS:
+        found += run_source(name, from_sitemap, name, sm, em, known_urls)
     for name, url, em in CAREER_PAGES:
         found += run_source(name, from_career_page, name, url, em, known_urls)
 

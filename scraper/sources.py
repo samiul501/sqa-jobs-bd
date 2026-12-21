@@ -111,3 +111,10 @@ PORTALS = [
 ]
 
 QABRAINS_API = "https://admin.qabrains.com/api/v1/jobs"
+
+
+# Companies whose careers page loads jobs with JavaScript, but list every job page in a WordPress sitemap.
+# (company, sitemap URL, HR email or None)
+SITEMAPS = [
+    ("Orange Business Development (Orangebd)", "https://www.orangebd.com/career-sitemap.xml", None),
+]
