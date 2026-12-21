@@ -177,6 +177,41 @@ def from_qabrains():
     return jobs
 
 
+def from_skilljobs():
+    """skill.jobs (Bangladesh job board): robots.txt allows /browse-jobs and /jobs/; the API is not used."""
+    jobs, seen = [], set()
+    for q in ("qa", "sqa", "quality assurance", "tester", "test engineer", "automation"):
+        page = get("https://skill.jobs/browse-jobs?" + urllib.parse.urlencode({"search": q}))
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+            try:
+                d = json.loads(block)
+            except Exception:
+                continue
+            if d.get("@type") != "CollectionPage":
+                continue
+            for el in d.get("mainEntity", {}).get("itemListElement", []):
+                it = el.get("item", {})
+                title, url = it.get("title", ""), it.get("url", "")
+                if not url or url in seen or not QA_RE.search(title):
+                    continue
+                seen.add(url)
+                name, _, company = title.rpartition(" - ")
+                if not name:
+                    name, company = title, "via skill.jobs"
+                loc = ((it.get("jobLocation") or {}).get("address") or {}).get("addressLocality", "")
+                j = job("skill.jobs", company.strip(), name.strip(), url, location=loc,
+                        published=it.get("datePosted"), deadline=it.get("validThrough"))
+                try:   # the job page itself, for experience and description
+                    t = text_of(get(url))
+                    j["desc"] = desc_from(t, j["title"])
+                    lo, hi = experience(t)
+                    j["exp_min"], j["exp_max"], j["level"] = lo, hi, classify(j["title"], lo)
+                except Exception:
+                    pass
+                jobs.append(j)
+    return jobs
+
+
 def from_lever(name, slug):
     jobs = []
     for p in json.loads(get(f"https://api.lever.co/v0/postings/{slug}?mode=json", "application/json")):
@@ -274,6 +309,7 @@ def main():
     known_urls = {j["url"] for j in old.values() if j.get("desc")}   # re-read pages once to collect descriptions
     found = []
     found += run_source("QA Brains", from_qabrains)
+    found += run_source("skill.jobs", from_skilljobs)
     for name, slug in LEVER:
         found += run_source(f"Lever: {name}", from_lever, name, slug)
     for name, slug in GREENHOUSE:
