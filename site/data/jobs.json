@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T06:52:38+00:00",
+ "updated": "2026-12-21T06:58:42+00:00",
  "status": [
   {
    "source": "QA Brains",
@@ -23,9 +23,8 @@
   },
   {
    "source": "DataSoft Systems",
-   "ok": false,
-   "count": 0,
-   "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a"
+   "ok": true,
+   "count": 0
   },
   {
    "source": "Appnap Technologies",
@@ -59,9 +58,8 @@
   },
   {
    "source": "Vivasoft",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP Error 403: Forbidden"
+   "ok": true,
+   "count": 0
   },
   {
    "source": "WellDev",
@@ -97,7 +95,7 @@
    "source": "Tiger IT",
    "ok": false,
    "count": 0,
-   "error": "<urlopen error [WinError 10060] A connection attempt failed because the connected party did not properly respond after a"
+   "error": "HTTP Error 404: Not Found"
   },
   {
    "source": "Craftsmen",
@@ -216,7 +214,7 @@
    "exp_max": null,
    "level": "fit",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T06:52:38+00:00"
+   "last_seen": "2026-12-21T06:58:42+00:00"
   },
   {
    "id": "09e0023d08a4",
@@ -232,7 +230,7 @@
    "exp_max": null,
    "level": "senior",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T06:52:38+00:00"
+   "last_seen": "2026-12-21T06:58:42+00:00"
   },
   {
    "id": "462ddfd6b691",
@@ -248,7 +246,7 @@
    "exp_max": 2,
    "level": "fit",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T06:52:38+00:00"
+   "last_seen": "2026-12-21T06:58:42+00:00"
   },
   {
    "id": "52f8da8c79ad",
@@ -264,7 +262,7 @@
    "exp_max": 3,
    "level": "fit",
    "first_seen": "2026-12-21T06:52:38+00:00",
-   "last_seen": "2026-12-21T06:52:38+00:00"
+   "last_seen": "2026-12-21T06:58:42+00:00"
   }
  ]
 }
