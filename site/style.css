@@ -75,3 +75,26 @@ footer{padding-bottom:24px;font-size:12px}
 .tips li{background:#fff8e6;border-left:4px solid #e0a800;padding:6px 10px;border-radius:4px}
 .warn{color:#8a4b00}
 .filters select{padding:6px 8px;border:1px solid #cfd8e6;border-radius:6px}
+
+/* ---------- glass theme ---------- */
+body{background:linear-gradient(135deg,#dbe6ff 0%,#eef1ff 35%,#f6e9ff 70%,#e3f6f1 100%);background-attachment:fixed;min-height:100vh}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+body::before{width:520px;height:520px;background:#7aa2ff;top:-140px;left:-120px}
+body::after{width:480px;height:480px;background:#c79bff;bottom:-160px;right:-100px}
+header{background:rgba(22,40,84,.72);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 8px 30px rgba(22,40,84,.18)}
+.tab{background:rgba(255,255,255,.06)}
+.tab.active,.tab:hover{background:rgba(255,255,255,.92)}
+.card,.form,.gh,.tbl,.due-box{background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 32px rgba(31,56,100,.10)}
+.card{border-radius:16px;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(31,56,100,.18)}
+.card.applied{background:rgba(226,245,214,.6);border-color:rgba(160,210,140,.7)}
+.due-box{background:rgba(255,236,210,.65)}
+.tag{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.8)}
+.tag.fit{background:rgba(214,240,200,.85)}.tag.senior{background:rgba(252,222,204,.85)}.tag.dl{background:rgba(255,240,196,.85)}
+.btn{box-shadow:0 4px 14px rgba(26,115,232,.28)}
+.btn.ghost{background:rgba(255,255,255,.6);box-shadow:none}
+.filters input[type=search],.filters select,.form input,.form select,.form textarea{background:rgba(255,255,255,.7);border-color:rgba(255,255,255,.9)}
+.tbl th{background:rgba(47,84,150,.85)}
+.tbl td{border-top-color:rgba(255,255,255,.7)}
+.tbl tr.done td{background:rgba(226,245,214,.55)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.form,.gh,.tbl,.due-box{background:rgba(255,255,255,.92)}}
