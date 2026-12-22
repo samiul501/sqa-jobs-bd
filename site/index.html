@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>SQA Jobs BD</title>
-<link rel="stylesheet" href="style.css?v=202612221733">
+<link rel="stylesheet" href="style.css?v=202612221736">
 </head>
 <body>
 <header>
@@ -32,6 +32,7 @@
       <input id="q" type="search" placeholder="Search title or company…">
       <label><input type="checkbox" id="fitOnly" checked> Junior-friendly only</label>
       <label><input type="checkbox" id="hideApplied"> Hide applied</label>
+      <label id="hiddenWrap" hidden><input type="checkbox" id="showHidden"> Show hidden (<span id="nHidden">0</span>)</label>
       <label>Sort <select id="sortBy"><option value="new">Newest first</option><option value="match">Best CV match first</option></select></label>
     </div>
     <div id="jobList" class="grid"></div>
@@ -142,6 +143,7 @@
 <script src="data/companies.js"></script>
 <script src="data/portals.js"></script>
 <script src="data/applied.js"></script>
-<script src="app.js?v=202612221733"></script>
+<script src="app.js?v=202612221736"></script>
+<div id="toast" class="toast" hidden></div>
 </body>
 </html>

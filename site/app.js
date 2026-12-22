@@ -189,9 +189,41 @@
   var JOBS = {};
   function jobMeta(j) { return { company: j.company, role: j.title, email: j.email, url: j.url }; }
 
+  // ---------- "Not interested" (hidden jobs, kept in this browser) ----------
+  var HID = {};
+  try { HID = JSON.parse(localStorage.getItem("hiddenJobs") || "{}") || {}; } catch (e) { HID = {}; }
+  function saveHid() { localStorage.setItem("hiddenJobs", JSON.stringify(HID)); }
+  var toastTimer;
+  function toast(html) {
+    var el = $("#toast");
+    el.innerHTML = html; el.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 6000);
+  }
+  function hideJob(k, cardEl) {
+    var j = JOBS[k];
+    if (cardEl) {
+      var r = cardEl.getBoundingClientRect();
+      ["💨", "👋", "✨"].forEach(function (em, i) {
+        var e = document.createElement("span");
+        e.className = "puff"; e.textContent = em;
+        e.style.left = (r.left + r.width * (0.3 + i * 0.2)) + "px";
+        e.style.top = (r.top + r.height / 2) + "px";
+        e.style.animationDelay = (i * 60) + "ms";
+        document.body.appendChild(e);
+        setTimeout(function () { e.remove(); }, 1100);
+      });
+      cardEl.classList.add("vanish");
+    }
+    setTimeout(function () {
+      HID[k] = todayIso(); saveHid(); renderJobs();
+      toast("🙈 Hidden: <b>" + esc(j ? j.title : "job") + "</b> " + '<button class="linkish" data-unhide="' + esc(k) + '">Undo</button>');
+    }, cardEl ? 420 : 0);
+  }
+
   function renderJobs() {
     var q = $("#q").value.trim().toLowerCase();
-    var fitOnly = $("#fitOnly").checked, hideApplied = $("#hideApplied").checked;
+    var fitOnly = $("#fitOnly").checked, hideApplied = $("#hideApplied").checked, showHidden = $("#showHidden").checked;
+    var nHidden = 0;
     var now = new Date(); now.setHours(0, 0, 0, 0);
     JOBS = {};
     var list = allJobs().filter(function (j) {
@@ -200,6 +232,7 @@
       if (dl && dl < now) return false;
       if (fitOnly && j.level === "senior") return false;
       if (hideApplied && live(jobKey(j))) return false;
+      if (HID[jobKey(j)]) { nHidden++; if (!showHidden) return false; }
       return !q || (j.title + " " + j.company).toLowerCase().indexOf(q) >= 0;
     });
     if ($("#sortBy").value === "match") {
@@ -209,6 +242,8 @@
       });
     }
     $("#cJobs").textContent = list.length;
+    $("#hiddenWrap").hidden = !nHidden && !showHidden;
+    $("#nHidden").textContent = nHidden;
     $("#empty").hidden = list.length > 0;
     $("#jobList").innerHTML = list.map(card).join("");
   }
@@ -242,6 +277,9 @@
     actions += ' <button class="btn ghost small" data-cl="' + esc(k) + '">Cover letter</button>';
     if (j.desc) actions += ' <button class="btn ghost small" data-tcv="' + esc(k) + '" title="Emails you a CV arranged for this job">Tailored CV</button>';
     if (j.manual) actions += ' <button class="linkish" data-del="' + esc(j.id) + '">delete</button>';
+    actions += HID[k]
+      ? ' <button class="btn ghost small nope" data-unhide="' + esc(k) + '">↩ Show again</button>'
+      : ' <button class="btn ghost small nope" data-nope="' + esc(k) + '" title="Hide this job">🙈 Not interested</button>';
     return '<article class="card' + (label ? " applied" : "") + '">' + (isNew ? '<span class="new">NEW</span>' : "") +
       "<h3>" + esc(j.title) + '</h3><div class="company">' + esc(j.company) + "</div>" +
       '<div class="meta">' + badge + '<span class="tag">' + esc(expText(j)) + "</span>" + lvl +
@@ -547,6 +585,8 @@
       return;
     }
     if ((id = t.dataset.undo)) remove(id);
+    if ((id = t.dataset.nope)) { hideJob(id, t.closest(".card")); return; }
+    if ((id = t.dataset.unhide)) { delete HID[id]; saveHid(); $("#toast").hidden = true; renderJobs(); return; }
     if ((id = t.dataset.del)) { saveManual(manualJobs().filter(function (j) { return j.id !== id; })); renderJobs(); }
     if ((id = t.dataset.follow || t.dataset.followed) && live(id)) {
       var it = live(id);
@@ -573,7 +613,7 @@
       if (v && (it = live(id))) { it.notes = (it.notes || []).concat([{ d: todayIso(), t: v }]); touch(id); }
     }
   });
-  ["#q", "#fitOnly", "#hideApplied", "#sortBy"].forEach(function (s) { $(s).addEventListener("input", renderJobs); });
+  ["#q", "#fitOnly", "#hideApplied", "#showHidden", "#sortBy"].forEach(function (s) { $(s).addEventListener("input", renderJobs); });
   ["#clTitle", "#clCompany", "#clDesc"].forEach(function (s) { $(s).addEventListener("input", renderLetter); });
   $("#clChips").addEventListener("change", function (e) { var id = e.target.dataset.chip; if (id) { CL.off[id] = !e.target.checked; renderLetter(); } });
   $("#stageFilter").addEventListener("change", renderTracker);

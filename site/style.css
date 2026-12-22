@@ -98,3 +98,13 @@ header{background:rgba(22,40,84,.72);backdrop-filter:blur(16px) saturate(160%);-
 .tbl td{border-top-color:rgba(255,255,255,.7)}
 .tbl tr.done td{background:rgba(226,245,214,.55)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.form,.gh,.tbl,.due-box{background:rgba(255,255,255,.92)}}
+
+/* ---------- not interested ---------- */
+.nope{color:#64748b;border-color:#cbd5e1}
+.nope:hover{color:#b42318;border-color:#f4a7a0;background:rgba(255,235,232,.8)}
+.card.vanish{animation:vanish .42s ease forwards;pointer-events:none}
+@keyframes vanish{to{opacity:0;transform:scale(.85) translateY(-10px);filter:blur(6px)}}
+.puff{position:fixed;z-index:50;font-size:28px;pointer-events:none;animation:puff 1s ease-out forwards}
+@keyframes puff{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-80%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-180%) scale(.9)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:rgba(22,40,84,.88);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast .linkish{color:#9cc3ff;font-weight:600;margin-left:8px;font-size:14px}
