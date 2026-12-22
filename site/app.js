@@ -82,6 +82,7 @@
   var GH = { token: localStorage.getItem("ghToken") || "", gist: localStorage.getItem("ghGist") || "" };
   var sync = { state: GH.token ? "loading" : "local", msg: "" };
 
+  if (TR.items.undefined) { delete TR.items.undefined; localStorage.setItem("tracker", JSON.stringify(TR)); }
   function live(k) { var it = TR.items[k]; return it && !it.deleted ? it : null; }
   function saveLocal() { localStorage.setItem("tracker", JSON.stringify(TR)); }
   function touch(k) { TR.items[k].updated = Date.now(); saveLocal(); schedulePush(); renderAll(); }
@@ -287,7 +288,7 @@
   // ---------- tracker ----------
   function isDue(it) { return it.stage === "Applied" && !!it.email && !it.followup && daysSince(it.date) >= FOLLOW_DAYS; }
   function trackerList() {
-    return Object.keys(TR.items).filter(function (k) { return live(k); }).map(function (k) { var it = TR.items[k]; it._k = k; return it; });
+    return Object.keys(TR.items).filter(function (k) { return k !== "undefined" && live(k); }).map(function (k) { var it = TR.items[k]; it._k = k; return it; });
   }
   function renderSync() {
     var el = $("#syncState"); if (!el) return;
@@ -531,7 +532,8 @@
       return;
     }
     if ((id = t.dataset.apply || t.dataset.mark || t.dataset.hr || t.dataset.portal || t.dataset.pmark)) {
-      setTimeout(function () { add(id, metaFor(id)); }, 50);
+      var key = id; // id is reused by the checks below, so keep this one for the delayed call
+      setTimeout(function () { add(key, metaFor(key)); }, 50);
     }
     if ((id = t.dataset.cl)) { openLetter(id); return; }
     if ((id = t.dataset.tcv) && JOBS[id]) { var jj = JOBS[id]; requestCv(jj.company, jj.title, jj.desc, jj.url, t); return; }
@@ -550,7 +552,8 @@
       var it = live(id);
       it.followup = todayIso();
       it.notes = (it.notes || []).concat([{ d: todayIso(), t: "Follow-up sent" }]);
-      setTimeout(function () { touch(id); }, 50);
+      var fk = id;
+      setTimeout(function () { touch(fk); }, 50);
     }
   });
   document.addEventListener("change", function (e) {
