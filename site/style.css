@@ -197,3 +197,19 @@ a{color:#e3fffa}
 .nope:hover{animation:wiggle .4s ease}
 @keyframes wiggle{25%{transform:translateY(-2px) rotate(-3deg)}75%{transform:translateY(-2px) rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.btn,.tab,.linkish{transition:none}.btn::after,.tab::after,.ripple,.card .actions .btn:first-child,.nope:hover{animation:none!important}}
+
+/* ---------- light running around every button, all the time ---------- */
+@property --spin{syntax:"<angle>";initial-value:0deg;inherits:false}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--spin),transparent 0 62%,rgba(94,234,212,.0) 64%,#5eead4 76%,#ffffff 84%,#99f6e4 90%,transparent 96%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:spinlight 2.8s linear infinite;filter:drop-shadow(0 0 3px rgba(255,255,255,.8))}
+.btn:not(.ghost)::before{background:conic-gradient(from var(--spin),transparent 0 62%,#14b8a6 74%,#0f766e 82%,#5eead4 90%,transparent 96%);filter:drop-shadow(0 0 3px rgba(20,184,166,.7))}
+.actions .btn:nth-child(2)::before{animation-delay:-.7s}
+.actions .btn:nth-child(3)::before{animation-delay:-1.4s}
+.actions .btn:nth-child(4)::before{animation-delay:-2.1s}
+.actions .btn:nth-child(5)::before{animation-delay:-1s}
+.btn:hover::before{animation-duration:1.2s}
+@keyframes spinlight{to{--spin:360deg}}
+@media (prefers-reduced-motion:reduce){.btn::before{animation:none;display:none}}
