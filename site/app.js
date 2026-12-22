@@ -199,6 +199,22 @@
     el.innerHTML = html; el.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, 6000);
   }
+  // re-render, then slide the remaining cards from their old spots into the gap (FLIP)
+  function reflow(render) {
+    var before = {};
+    document.querySelectorAll("#jobList .card").forEach(function (c) { before[c.dataset.k] = c.getBoundingClientRect(); });
+    render();
+    document.querySelectorAll("#jobList .card").forEach(function (c) {
+      var a = before[c.dataset.k]; if (!a) { c.classList.add("appear"); return; }
+      var b = c.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+      if (!dx && !dy) return;
+      c.style.transition = "none"; c.style.transform = "translate(" + dx + "px," + dy + "px)";
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        c.style.transition = "transform .45s cubic-bezier(.2,.8,.2,1)"; c.style.transform = "";
+        setTimeout(function () { c.style.transition = ""; }, 500);
+      }); });
+    });
+  }
   function hideJob(k, cardEl) {
     var j = JOBS[k];
     if (cardEl) {
@@ -215,7 +231,7 @@
       cardEl.classList.add("vanish");
     }
     setTimeout(function () {
-      HID[k] = todayIso(); saveHid(); renderJobs();
+      HID[k] = todayIso(); saveHid(); reflow(renderJobs);
       toast("🙈 Hidden: <b>" + esc(j ? j.title : "job") + "</b> " + '<button class="linkish" data-unhide="' + esc(k) + '">Undo</button>');
     }, cardEl ? 420 : 0);
   }
@@ -280,7 +296,7 @@
     actions += HID[k]
       ? ' <button class="btn ghost small nope" data-unhide="' + esc(k) + '">↩ Show again</button>'
       : ' <button class="btn ghost small nope" data-nope="' + esc(k) + '" title="Hide this job">🙈 Not interested</button>';
-    return '<article class="card' + (label ? " applied" : "") + '">' + (isNew ? '<span class="new">NEW</span>' : "") +
+    return '<article class="card' + (label ? " applied" : "") + '" data-k="' + esc(k) + '">' + (isNew ? '<span class="new">NEW</span>' : "") +
       "<h3>" + esc(j.title) + '</h3><div class="company">' + esc(j.company) + "</div>" +
       '<div class="meta">' + badge + '<span class="tag">' + esc(expText(j)) + "</span>" + lvl +
       (j.deadline ? '<span class="tag dl">Deadline: ' + esc(j.deadline) + "</span>" : "") +
@@ -586,7 +602,7 @@
     }
     if ((id = t.dataset.undo)) remove(id);
     if ((id = t.dataset.nope)) { hideJob(id, t.closest(".card")); return; }
-    if ((id = t.dataset.unhide)) { delete HID[id]; saveHid(); $("#toast").hidden = true; renderJobs(); return; }
+    if ((id = t.dataset.unhide)) { delete HID[id]; saveHid(); $("#toast").hidden = true; reflow(renderJobs); return; }
     if ((id = t.dataset.del)) { saveManual(manualJobs().filter(function (j) { return j.id !== id; })); renderJobs(); }
     if ((id = t.dataset.follow || t.dataset.followed) && live(id)) {
       var it = live(id);

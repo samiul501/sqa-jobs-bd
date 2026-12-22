@@ -108,3 +108,5 @@ header{background:rgba(22,40,84,.72);backdrop-filter:blur(16px) saturate(160%);-
 @keyframes puff{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}25%{opacity:1;transform:translate(-50%,-80%) scale(1.2)}100%{opacity:0;transform:translate(-50%,-180%) scale(.9)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:rgba(22,40,84,.88);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast .linkish{color:#9cc3ff;font-weight:600;margin-left:8px;font-size:14px}
+.card.appear{animation:appear .4s ease}
+@keyframes appear{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
