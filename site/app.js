@@ -681,3 +681,17 @@
   renderSources(); renderAll(); renderLetter(); renderCvSetup();
   connect();
 })();
+
+// click ripple on buttons and tabs
+document.addEventListener("pointerdown", function (e) {
+  var b = e.target.closest && e.target.closest(".btn, .tab");
+  if (!b || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var r = b.getBoundingClientRect(), d = Math.max(r.width, r.height);
+  var s = document.createElement("span");
+  s.className = "ripple";
+  s.style.width = s.style.height = d + "px";
+  s.style.left = (e.clientX - r.left - d / 2) + "px";
+  s.style.top = (e.clientY - r.top - d / 2) + "px";
+  b.appendChild(s);
+  setTimeout(function () { s.remove(); }, 600);
+});
