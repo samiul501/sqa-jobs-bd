@@ -212,9 +212,23 @@
     $("#jobList").innerHTML = list.map(card).join("");
   }
 
+  // NEW = a job this browser had not seen before; it stays marked for 24 hours after you first see it.
+  // On the very first visit nothing is marked, so only jobs that arrive later get the badge.
+  var SEEN_KEY = "seenJobs", NEW_HOURS = 24, SEEN = null;
+  function isNewForMe(k) {
+    if (!SEEN) {
+      var raw = localStorage.getItem(SEEN_KEY), first = raw === null;
+      try { SEEN = JSON.parse(raw || "{}") || {}; } catch (e) { SEEN = {}; }
+      (DATA.jobs || []).forEach(function (j) { var key = jobKey(j); if (!(key in SEEN)) SEEN[key] = first ? 0 : Date.now(); });
+      localStorage.setItem(SEEN_KEY, JSON.stringify(SEEN));
+    }
+    var t = SEEN[k];
+    return !!t && Date.now() - t < NEW_HOURS * 3600 * 1000;
+  }
+
   function card(j) {
     var k = jobKey(j), label = statusLabel(k);
-    var isNew = j.first_seen && (Date.now() - new Date(j.first_seen)) < 48 * 3600 * 1000;
+    var isNew = !label && !j.manual && isNewForMe(k);
     var mi = matchInfo(j.desc, j.exp_min);
     var badge = mi && mi.pct != null ? '<span class="tag mtag ' + matchClass(mi.pct) + '" title="Skills in this post that are on your CV">CV match ' + mi.pct + "%</span>" : "";
     var lvl = j.level === "fit" ? '<span class="tag fit">Junior-friendly</span>' : j.level === "senior" ? '<span class="tag senior">Senior</span>' : "";
