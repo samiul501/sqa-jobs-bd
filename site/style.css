@@ -149,3 +149,25 @@ select option{background:#0b4f4a;color:#fff}
 a{color:#e3fffa}
 .toast{background:rgba(6,70,64,.75);border:1px solid var(--edge)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.form,.gh,.tbl,.due-box,.report{background:rgba(14,106,99,.92)}}
+
+/* ---------- clearer counts and small text on teal glass ---------- */
+.pill{background:#fff;color:#0b4f4a;font-weight:700;padding:2px 8px;box-shadow:0 2px 6px rgba(0,50,45,.3)}
+.tab.active .pill{background:#0b4f4a;color:#fff}
+.pill.due{background:#dc2626;color:#fff}
+.tag{background:rgba(3,55,51,.45);border-color:rgba(255,255,255,.30);color:#fff;font-weight:500}
+.tag.fit{background:rgba(4,90,60,.65);color:#ecfdf5}
+.tag.senior{background:rgba(124,45,18,.65);color:#fff7ed}
+.tag.dl{background:rgba(120,70,10,.6);color:#fffbeb}
+.m-high{background:rgba(4,90,60,.75)!important;color:#fff!important}
+.m-mid{background:rgba(120,70,10,.7)!important;color:#fff!important}
+.m-low{background:rgba(153,27,27,.7)!important;color:#fff!important}
+.btn.ghost{background:rgba(3,55,51,.38);border-color:rgba(255,255,255,.5);color:#fff}
+.btn.ghost:hover{background:rgba(3,55,51,.55)}
+.linkish{color:#fff;font-weight:600}
+.card .muted,.card .small{color:#ecfffb}
+.filters label,.filters{color:#fff;font-weight:600;text-shadow:0 1px 4px rgba(0,50,45,.55)}
+.filters input[type=checkbox]{accent-color:#0b4f4a;width:16px;height:16px;vertical-align:-3px}
+.filters input[type=search],.filters select{background:rgba(3,55,51,.40);border-color:rgba(255,255,255,.5)}
+.sub{color:#fff;opacity:.9}
+.card h3,.company,.ok{text-shadow:0 1px 4px rgba(0,50,45,.45)}
+.ok{color:#fff;background:rgba(4,90,60,.6);padding:2px 8px;border-radius:8px}
