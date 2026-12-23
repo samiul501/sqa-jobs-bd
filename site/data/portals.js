@@ -1,5 +1,11 @@
 window.PORTALS = [
  {
+  "company": "Nagorik Technologies",
+  "type": "VPN / FinTech / Telecom",
+  "url": "https://nagorik.tech/careers",
+  "note": "Open roles listed on the careers page; general inbox hello@nagorik.tech"
+ },
+ {
   "company": "Nagad",
   "type": "MFS",
   "url": "https://bdjobs.com/",

@@ -76,6 +76,7 @@ GREENHOUSE = [("Kinetik", "kinetik")]
 
 # Shown on the site's "Portals" tab: apply-online-only employers known to hire QA.
 PORTALS = [
+    ("Nagorik Technologies", "VPN / FinTech / Telecom", "https://nagorik.tech/careers", "Open roles listed on the careers page; general inbox hello@nagorik.tech"),
     ("Nagad", "MFS", "https://bdjobs.com/", "SQA Engineer x5, Apr 2026, freshers encouraged – follow Nagad on bdjobs"),
     ("bKash", "MFS", "https://www.bkash.com/en/career", "QA Engineer, Mar 2025"),
     ("SSL Wireless / SSLCommerz", "Payments", "https://sslwireless.com/careers", "QA Engineer, Feb 2026"),

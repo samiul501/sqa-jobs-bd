@@ -1,5 +1,14 @@
 window.COMPANIES = [
  {
+  "company": "Nagorik Technologies",
+  "email": "hello@nagorik.tech",
+  "source": "Official careers & contact page (general inbox – no separate HR email listed). VPN / white-label VPN, FinTech, Telecom",
+  "verified": true,
+  "subject": "Application for SQA Engineer – Samiul Islam",
+  "applied": false,
+  "bounced": false
+ },
+ {
   "company": "Prolific Infotech",
   "email": "career@prolificinfotech.com",
   "source": "Official site: Junior SQA Engineer post open",
